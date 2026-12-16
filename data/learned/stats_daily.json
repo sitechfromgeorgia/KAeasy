@@ -1,20 +1,33 @@
 {
  "days": {
   "2026-12-17": {
-   "gates": {},
+   "gates": {
+    "site_summary": {
+     "checked": 6,
+     "errors": 0,
+     "fixed": 0,
+     "held": 0
+    },
+    "site_topic": {
+     "checked": 3,
+     "errors": 0,
+     "fixed": 0,
+     "held": 0
+    }
+   },
    "review": {
     "hourly": {
-     "accepted": 3,
-     "calls": 1,
-     "chars": 6566,
+     "accepted": 11,
+     "calls": 3,
+     "chars": 60640,
      "confirmed": 0,
      "demoted": 0,
      "failed_runs": 0,
-     "proposed": 4,
-     "records": 21,
+     "proposed": 12,
+     "records": 275,
      "refused": 1,
      "retired": 0,
-     "runs": 1
+     "runs": 2
     },
     "reverify": {
      "accepted": 0,
@@ -32,5 +45,5 @@
    }
   }
  },
- "updated": "2026-12-17T02:00:53+04:00"
+ "updated": "2026-12-17T02:24:43+04:00"
 }
