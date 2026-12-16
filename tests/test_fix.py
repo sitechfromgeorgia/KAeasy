@@ -71,3 +71,16 @@ def test_tools(kaeasy):
     out = json.loads(ctx.tools["ka_lint"][1]({"text": json.dumps({"say": "GPU 5 ჩიპი"}), "fields": {"say": "speech"}}))
     assert not out["clean"]
     assert "error" in json.loads(ctx.tools["ka_lint"][1]({"text": "not json", "fields": {"*": "social"}}))
+
+
+def test_space_before_a_sentence_period_is_removed():
+    # Six Facebook posts were held on 2026-12-16 for exactly this: the lint flagged it, the fixer skipped the period.
+    out, changes = fix.fix_text("ინფორმაციას Euronews-ი ავრცელებს . შეთანხმებას მოაწერეს ხელი .")
+    assert out == "ინფორმაციას Euronews-ი ავრცელებს. შეთანხმებას მოაწერეს ხელი."
+    assert any(c.startswith("space_punct") for c in changes)
+    assert not [f for f in lint.check_text(out) if f.check == "space_punct"]  # the gate now passes it
+
+
+def test_a_period_that_starts_a_token_keeps_its_space():
+    for s in ("ფაილი .txt გაფართოებით", "დომენი .ge ზონაში", "მაჩვენებელი .5 იყო"):
+        assert fix.fix_text(s)[0] == s

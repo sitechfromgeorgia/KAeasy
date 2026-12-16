@@ -38,6 +38,9 @@ def fix_text(text: str) -> tuple[str, list[str]]:
     sub(r"(?<!\.)\.\.\.(?!\.)", "…", "ellipsis")
     sub(r"(?<=\S)  +(?=\S)", " ", "double_space")
     sub(r"(?<=[ა-ჰA-Za-z0-9»“)]) +([,;:!?])", r"\1", "space_punct")
+    # A sentence period after a space (the lint's space_punct): only when the period ends a sentence, so `.ge`,
+    # `.txt` or `.5` that start a token keep their space.
+    sub(r"(?<=[ა-ჰA-Za-z0-9»“)]) +\.(?=\s|$)", ".", "space_punct")
     sub(r"(\d)\s+%", r"\1%", "percent")
     sub(r"%\s+-\s*([ა-ჰ])", r"%-\1", "percent")
     sub(r"(\d)\.(\d+)(\s*(?:მილიარდ|მილიონ|ათას|%))", r"\1,\2\3", "decimal")
