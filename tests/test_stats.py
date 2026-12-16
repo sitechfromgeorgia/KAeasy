@@ -48,7 +48,7 @@ def test_weekly_text_is_georgian_and_has_no_dash(monkeypatch):
     stats.record_review("reverify", confirmed=100, demoted=1)
     text = stats.weekly_text_ka()
     assert "telegram" in text and "საათობრივი" in text and "ძველი წესების" in text
-    assert "—" not in text and "–" not in text
+    assert chr(0x2014) not in text and chr(0x2013) not in text
 
 
 def test_export_daily_writes_json(tmp_path):
