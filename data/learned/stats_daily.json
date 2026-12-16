@@ -1,0 +1,36 @@
+{
+ "days": {
+  "2026-12-17": {
+   "gates": {},
+   "review": {
+    "hourly": {
+     "accepted": 3,
+     "calls": 1,
+     "chars": 6566,
+     "confirmed": 0,
+     "demoted": 0,
+     "failed_runs": 0,
+     "proposed": 4,
+     "records": 21,
+     "refused": 1,
+     "retired": 0,
+     "runs": 1
+    },
+    "reverify": {
+     "accepted": 0,
+     "calls": 0,
+     "chars": 0,
+     "confirmed": 102,
+     "demoted": 1,
+     "failed_runs": 0,
+     "proposed": 0,
+     "records": 105,
+     "refused": 0,
+     "retired": 0,
+     "runs": 1
+    }
+   }
+  }
+ },
+ "updated": "2026-12-17T02:00:53+04:00"
+}
