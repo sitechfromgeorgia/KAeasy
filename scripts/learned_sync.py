@@ -14,8 +14,9 @@ because every consumer reads it from there and it changes all day. This script k
 NOT mirrored, on purpose: `quarantine.jsonl` (texts that were held and never published) and `firings/` (snippets).
 The repo is public, so a file that matches a secret or an email pattern is never copied.
 
-When the mirror changed, the script bumps the patch version (`plugin.yaml`, `pyproject.toml`), writes one line to
-`CHANGELOG.md`, commits only those paths, and with `--push` pushes the current branch over HTTPS. The token comes
+When the mirror changed, the script commits only its own paths and, with `--push`, pushes the current branch over
+HTTPS. One release per Tbilisi day: the day's first data change bumps the patch version (`plugin.yaml`,
+`pyproject.toml`) and adds a line to `CHANGELOG.md`; later changes that day keep the version and refresh that line. The token comes
 from `$GITHUB_TOKEN` (or the profile `.env` named by `$KAEASY_ENV_FILE`) and travels in git's environment config,
 never on a command line and never printed. Pushing `main` needs `--allow-main`. Exit 0 = nothing to do or done,
 1 = a step failed (the commit, if any, is kept and the next run pushes it), 2 = bad usage.
@@ -143,6 +144,17 @@ def export_stats(dest: Path, dry: bool) -> bool:
         shutil.rmtree(tmp.parent, ignore_errors=True)
 
 
+YML_VERSION = r"^(version:\s*)(\d+\.\d+\.\d+)"
+PYP_VERSION = r'^(version\s*=\s*")(\d+\.\d+\.\d+)'
+
+
+def cur_version(text: str, pattern: str) -> str:
+    m = re.search(pattern, text, re.MULTILINE)
+    if not m:
+        raise RuntimeError(f"no version in {pattern!r}")
+    return m.group(2)
+
+
 def bump_patch(text: str, pattern: str) -> tuple[str, str]:
     m = re.search(pattern, text, re.MULTILINE)
     if not m:
@@ -231,23 +243,39 @@ def run(repo: Path, src: Path, do_push: bool, allow_main: bool, dry: bool, branc
             return 0
         before = counts(dest)  # after the copy: the new totals
         pyp, ymlp, clog = repo / "pyproject.toml", repo / "plugin.yaml", repo / "CHANGELOG.md"
-        ytxt, ver = bump_patch(ymlp.read_text(encoding="utf-8"), r"^(version:\s*)(\d+\.\d+\.\d+)")
-        ptxt, ver2 = bump_patch(pyp.read_text(encoding="utf-8"), r'^(version\s*=\s*")(\d+\.\d+\.\d+)')
-        if ver != ver2:
-            say(f"plugin.yaml says {ver}, pyproject.toml says {ver2}: align them before a data release")
-            return 1
-        ymlp.write_text(ytxt, encoding="utf-8")
-        pyp.write_text(ptxt, encoding="utf-8")
-        now = datetime.now(TBILISI).strftime("%Y-%m-%d %H:%M")
-        line = (f"- {ver} ({now} Tbilisi): data, {', '.join(sorted(changed))}; {before['events']} lesson events, "
-                f"{before['enforced']} enforced and {before['warn']} warning forms, {before['mistakes']} mistakes\n")
+        now_dt = datetime.now(TBILISI)
+        now = now_dt.strftime("%Y-%m-%d %H:%M")
         head = "# Changelog of learned data\n\nOne line per automatic data release (`scripts/learned_sync.py`). Code changes are in git history.\n\n"
         old = clog.read_text(encoding="utf-8") if clog.exists() else head
         if not old.startswith("# Changelog of learned data"):
             old = head + old
         i = old.find("\n- ")
-        clog.write_text((old[:i + 1] + line + old[i + 1:]) if i >= 0 else old.rstrip("\n") + "\n" + line,
-                        encoding="utf-8")
+        top_end = old.find("\n", i + 1) if i >= 0 else -1
+        top = old[i + 1:top_end] if top_end > i >= 0 else ""
+        # One release per Tbilisi day: the day's first data change bumps the patch version and adds a changelog
+        # line; later changes that day are committed under the same version and refresh that line's totals.
+        same_day = f"({now_dt:%Y-%m-%d} " in top
+        ytxt0, ptxt0 = ymlp.read_text(encoding="utf-8"), pyp.read_text(encoding="utf-8")
+        if same_day:
+            ytxt, ver = ytxt0, cur_version(ytxt0, YML_VERSION)
+            ptxt, ver2 = ptxt0, cur_version(ptxt0, PYP_VERSION)
+        else:
+            ytxt, ver = bump_patch(ytxt0, YML_VERSION)
+            ptxt, ver2 = bump_patch(ptxt0, PYP_VERSION)
+        if ver != ver2:
+            say(f"plugin.yaml says {ver}, pyproject.toml says {ver2}: align them before a data release")
+            return 1
+        ymlp.write_text(ytxt, encoding="utf-8")
+        pyp.write_text(ptxt, encoding="utf-8")
+        line = (f"- {ver} ({now} Tbilisi): data, {', '.join(sorted(changed))}; {before['events']} lesson events, "
+                f"{before['enforced']} enforced and {before['warn']} warning forms, {before['mistakes']} mistakes\n")
+        if same_day:
+            new = old[:i + 1] + line + old[top_end + 1:]
+        elif i >= 0:
+            new = old[:i + 1] + line + old[i + 1:]
+        else:
+            new = old.rstrip("\n") + "\n" + line
+        clog.write_text(new, encoding="utf-8")
         paths = ["data/learned", "CHANGELOG.md", "plugin.yaml", "pyproject.toml"]
         git(repo, "add", "--", *paths)
         git(repo, "commit", "-m", f"data(learned): {ver}, {', '.join(sorted(changed))}", "--", *paths)

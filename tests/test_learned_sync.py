@@ -1,6 +1,7 @@
 """learned_sync: mirror, version bump, changelog, commit of only its own paths, and a push to a bare remote."""
 import importlib.util
 import json
+import re
 import subprocess
 from pathlib import Path
 
@@ -57,15 +58,33 @@ def test_second_run_without_change_is_a_noop(world, capsys):
     assert sh(repo, "git", "rev-parse", "HEAD") == head and "nothing changed" in capsys.readouterr().out
 
 
-def test_new_events_bump_the_patch_again_and_keep_other_files_out_of_the_commit(world):
+def test_new_events_the_same_day_keep_the_version_and_other_files_out_of_the_commit(world):
     repo, src, _ = world
     sync.run(repo, src, False, False, False)
+    first = sh(repo, "git", "rev-parse", "HEAD")
     (repo / "other.txt").write_text("edited, unrelated\n", encoding="utf-8")
     with (src / "lessons.jsonl").open("a", encoding="utf-8") as f:
         f.write('{"ev": "observe", "id": "L1"}\n')
     sync.run(repo, src, False, False, False)
-    assert "version: 0.8.2" in (repo / "plugin.yaml").read_text()
+    assert sh(repo, "git", "rev-parse", "HEAD") != first  # the new events are committed
+    assert "version: 0.8.1" in (repo / "plugin.yaml").read_text()  # one release per Tbilisi day
+    log = (repo / "CHANGELOG.md").read_text(encoding="utf-8")
+    assert log.count("\n- 0.8.1 ") == 1 and "2 lesson events" in log  # the day's line is refreshed, not repeated
     assert sh(repo, "git", "status", "--porcelain").endswith("M other.txt")  # still uncommitted
+
+
+def test_the_first_change_of_a_new_day_bumps_the_patch(world):
+    repo, src, _ = world
+    sync.run(repo, src, False, False, False)
+    clog = repo / "CHANGELOG.md"
+    clog.write_text(re.sub(r"\(\d{4}-\d{2}-\d{2} ", "(2000-01-01 ", clog.read_text(encoding="utf-8")), encoding="utf-8")
+    sh(repo, "git", "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qam", "yesterday's release")
+    with (src / "lessons.jsonl").open("a", encoding="utf-8") as f:
+        f.write('{"ev": "observe", "id": "L1"}\n')
+    sync.run(repo, src, False, False, False)
+    assert "version: 0.8.2" in (repo / "plugin.yaml").read_text()
+    log = clog.read_text(encoding="utf-8")
+    assert "\n- 0.8.2 " in log and "\n- 0.8.1 (2000-01-01 " in log
 
 
 def test_push_reaches_the_remote_and_reports_the_url(world, capsys):
