@@ -157,10 +157,42 @@ def days_back(n: int, end: str | None = None) -> list[str]:
     return [(last - timedelta(days=i)).strftime("%Y-%m-%d") for i in range(n - 1, -1, -1)]
 
 
+def _firings(window: list[str]) -> tuple[int, int]:
+    """Learned forms that fired on our own texts on the given Tbilisi days: (firings, distinct lessons).
+
+    `firings/<YYYY-MM>.jsonl` is written by the gate when a learned lesson matches a text we were about to
+    publish, so a falling count is the evidence that a lesson stopped coming back."""
+    days, n, ids = set(window), 0, set()
+    for month in sorted({d[:7] for d in window}):
+        try:
+            fh = (data_dir() / "firings" / f"{month}.jsonl").open(encoding="utf-8")
+        except OSError:
+            continue
+        with fh:
+            for line in fh:
+                try:
+                    j = json.loads(line)
+                    ts = str(j.get("ts") or "")
+                    day = datetime.fromisoformat(ts).astimezone(TBILISI).strftime("%Y-%m-%d")
+                except (ValueError, AttributeError, TypeError):
+                    continue
+                if day in days:
+                    n += 1
+                    ids.add(j.get("id"))
+    return n, len(ids)
+
+
 def summary(days: int = 7, end: str | None = None) -> dict:
     """Totals over the last `days` days (ending `end`, default today), per channel and per lane."""
     window = days_back(days, end)
     out: dict = {"from": window[0], "to": window[-1], "channels": {}, "lanes": {}, "top_reasons": {}}
+    try:
+        before = (datetime.strptime(window[0], "%Y-%m-%d") - timedelta(days=1)).strftime("%Y-%m-%d")
+        n, forms = _firings(window)
+        prev, _ = _firings(days_back(days, before))
+        out["repeats"] = {"firings": n, "forms": forms, "prev_firings": prev}
+    except Exception as e:  # statistics never raise
+        out["repeats"] = {"firings": 0, "forms": 0, "prev_firings": 0, "error": f"{type(e).__name__}"}
     try:
         with _connect() as con:
             q = ",".join("?" * len(window))
@@ -200,6 +232,12 @@ def weekly_text_ka(days: int = 7, end: str | None = None) -> str:
             lines.append(line)
     else:
         lines.append("ამ პერიოდში არც ერთი ტექსტი არ შემოწმებულა.")
+    r = s.get("repeats") or {}
+    if r.get("firings"):
+        lines.append(f"ნასწავლი შეცდომა ჩვენს ტექსტებში {r['firings']}-ჯერ განმეორდა ({r['forms']} ფორმა). "
+                     f"წინა {days} დღეში: {r.get('prev_firings', 0)}.")
+    else:
+        lines.append(f"ნასწავლი შეცდომა ჩვენს ტექსტებში არ განმეორებულა. წინა {days} დღეში: {r.get('prev_firings', 0)}.")
     ln = s["lanes"]
     for lane, label in (("hourly", "საათობრივი წაკითხვა"), ("daily", "დღიური წაკითხვა"), ("reverify", "ძველი წესების გადამოწმება")):
         if lane in ln:

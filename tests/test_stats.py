@@ -59,3 +59,18 @@ def test_export_daily_writes_json(tmp_path):
     data = json.loads(dest.read_text(encoding="utf-8"))
     day = data["days"][stats.today()]
     assert day["gates"]["telegram"]["checked"] == 1 and day["review"]["daily"]["records"] == 7
+
+
+def test_weekly_counts_learned_forms_that_came_back_in_our_texts(tmp_path, monkeypatch):
+    monkeypatch.setenv("KAEASY_DATA_DIR", str(tmp_path))
+    (tmp_path / "firings").mkdir()
+    rows = [("2026-12-10T09:00:00+04:00", "L1"), ("2026-12-11T23:30:00+04:00", "L1"), ("2026-12-12T08:00:00+04:00", "L2"),
+            ("2026-12-03T10:00:00+04:00", "L3"), ("2026-11-30T10:00:00+04:00", "L4")]
+    for ts, lid in rows:
+        with (tmp_path / "firings" / f"{ts[:7]}.jsonl").open("a", encoding="utf-8") as f:
+            f.write(json.dumps({"ts": ts, "id": lid, "check": "learned_hint"}) + "\n")
+    s = stats.summary(7, end="2026-12-12")
+    assert s["repeats"] == {"firings": 3, "forms": 2, "prev_firings": 2}  # 12-06..12-12, then 11-29..12-05
+    text = stats.weekly_text_ka(7, end="2026-12-12")
+    assert "3-ჯერ განმეორდა (2 ფორმა)" in text and "წინა 7 დღეში: 2." in text
+    assert "არ განმეორებულა. წინა 7 დღეში: 3." in stats.weekly_text_ka(7, end="2026-12-19")
