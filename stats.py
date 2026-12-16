@@ -97,11 +97,16 @@ def channel_from_argv(argv0: str | None = None) -> str:
     return CHANNEL_BY_SCRIPT.get(name, name)
 
 
+def _suppressed() -> bool:
+    """A test run that did not name its own stats file must not write into the live one."""
+    return bool(os.environ.get("PYTEST_CURRENT_TEST")) and not os.environ.get("KAEASY_STATS_PATH")
+
+
 def record_gate(outcome: str, channel: str | None = None, reasons: list[str] | None = None,
                 day: str | None = None) -> bool:
     """Count one gate decision. outcome: pass | fixed (ka_fix changed it, then it passed) | held | error
     (KAeasy could not run: also held). `reasons` are short check names, counted per channel and day."""
-    if outcome not in OUTCOMES:
+    if outcome not in OUTCOMES or _suppressed():
         return False
     ch = channel or channel_from_argv()
     d = day or today()
@@ -124,6 +129,8 @@ def record_gate(outcome: str, channel: str | None = None, reasons: list[str] | N
 
 def record_review(lane: str, day: str | None = None, **counts: int) -> bool:
     """Add to a review lane's counters for the day. Unknown fields are ignored; `runs` defaults to 1."""
+    if _suppressed():
+        return False
     d = day or today()
     vals = {k: int(counts.get(k) or 0) for k in _REVIEW_FIELDS}
     if "runs" not in counts:
