@@ -44,6 +44,18 @@ uv run python evals/score.py --inspect news_001          # inspect an eval task
 A rule taken from a book is written in your own words with its source, such as `(Peikrishvili §32)`. Never paste
 book text: the books are in copyright.
 
+## Learned data, statistics, re-verification (wave B)
+
+- The live learned data is in `$KAEASY_DATA_DIR`; `scripts/learned_sync.py` mirrors it into `data/learned/` (not
+  `quarantine.jsonl`, not `firings/`: held texts and snippets stay local), bumps the patch version, writes one line
+  to `CHANGELOG.md`, commits only those paths and, with `--push`, pushes the current branch. `--allow-main` is
+  required to push `main`. Never put a token on a command line: the script hands it to git through the environment.
+- `stats.record_gate()` / `record_review()` never raise; a counter must not break a gate. `python -m kaeasy.stats weekly`
+  prints the Georgian weekly summary.
+- `lessons.reverify(index)` is the only automatic way an old lesson loses ground, and only evidence moves it: the word
+  index and the official lists in this repo. A canon lesson is reported, never changed. The caller (veasy) supplies the
+  index and any external reader; this repo makes no network calls.
+
 ## Change flow
 
 Branch → PR → Louie merges. Code, comments and commits in English.

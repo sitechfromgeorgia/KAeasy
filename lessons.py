@@ -948,6 +948,136 @@ def tick(attest_path: str | None = None, dry: bool = False) -> dict:
     return out
 
 
+# Re-verification -----------------------------------------------------------------------------------------------
+
+REVERIFY_DAYS = 7  # a lesson's evidence is re-read at most this often unless the caller forces it
+
+
+def reverify_log_path() -> Path:
+    return _dir() / "reverify.jsonl"
+
+
+def _word_support(index: dict[str, tuple[int, int]], phrase: str) -> tuple[int, int]:
+    """(articles, outlets) a word or phrase has in the index. A phrase is only as supported as its weakest word."""
+    words = GEO_WORD.findall(phrase.lower())
+    if not words:
+        return (0, 0)
+    found = [index.get(w, (0, 0)) for w in words]
+    return (min(f[0] for f in found), min(f[1] for f in found))
+
+
+def reverify(index: dict[str, tuple[int, int]] | None, dry: bool = False, force: bool = False,
+             external=None, now: datetime | None = None) -> dict:
+    """Re-read the evidence behind every lesson that reaches the gate (shadow, enforced, canon).
+
+    Evidence is what human newsrooms write (`index`, built by veasy from published articles) and what the
+    official lists in this repo hold (`allow_hit`: the lexicon, glossary, examples). `external(word)` may
+    add one more reader: a callable that returns {"listed": bool, "source": str} or None. It is the caller's
+    to supply because this module makes no network calls.
+
+        the wrong form is attested (>= ATTEST_MIN_COUNT articles in >= ATTEST_MIN_OUTLETS outlets), or it is a
+        word the official lists hold                     -> wrong: enforced/canon is retired, shadow is rejected
+        the wrong form is rare (1 or 2 articles)          -> enforced is demoted to a warning
+        the wrong form is absent but the right form is
+        not attested either                               -> unsupported: enforced is demoted to a warning
+        an external source lists the wrong form           -> enforced is demoted to a warning, never removed
+        the wrong form is absent and the right form is
+        attested                                          -> confirmed: an `attest` event stamps the date
+
+    Only evidence blocks. A canon lesson is a human decision (a line in wrong_forms.json), so it is reported
+    and never changed. A phrase cannot be judged by a word index and is reported as `unverifiable`. Every
+    decision is appended to `reverify.jsonl` beside the lessons log. With no index nothing changes.
+    """
+    now = now or _now()
+    out: dict = {"dry": dry, "checked": 0, "confirmed": [], "demoted": [], "retired": [], "rejected": [],
+                 "flagged": [], "unverifiable": [], "skipped_recent": 0}
+    if index is None:
+        out["error"] = "no word index: nothing was re-verified"
+        return out
+    tokens = sum(v[0] for v in index.values())
+    log: list[dict] = []
+    for lesson in sorted(fold().values(), key=lambda l: l.created):
+        if lesson.state not in ("shadow", "enforced", "canon") or lesson.kind not in ENFORCEABLE:
+            continue
+        last = (lesson.attest or {}).get("at")
+        if not force and last:
+            try:
+                if now - parse_ts(last) < timedelta(days=REVERIFY_DAYS):
+                    out["skipped_recent"] += 1
+                    continue
+            except ValueError:
+                pass
+        out["checked"] += 1
+        row = {"id": lesson.id, "wrong": lesson.wrong, "right": lesson.right, "state": lesson.state}
+        if not is_single_word(lesson.wrong):
+            out["unverifiable"].append(row)
+            continue
+        wn, wo = _word_support(index, lesson.wrong)
+        rn, ro = _word_support(index, lesson.right)
+        row.update(wrong_n=wn, wrong_outlets=wo, right_n=rn, right_outlets=ro)
+        official = allow_hit(lesson.wrong)
+        if official == "canon":
+            official = None  # the canon table is the wrong-forms list itself, not evidence for the word
+        ext = None
+        if external is not None and lesson.state == "enforced":
+            try:
+                ext = external(lesson.wrong)
+            except Exception:  # noqa: BLE001 - an external reader that fails is no evidence either way
+                ext = None
+        attested = wn >= ATTEST_MIN_COUNT and wo >= ATTEST_MIN_OUTLETS
+        if attested or official:
+            why = (f"attested in human text: {wn} articles, {wo} outlets" if attested
+                   else f"the official list holds it: {official}")
+            row.update(verdict="wrong", why=why)
+            if lesson.state == "canon":
+                out["flagged"].append({**row, "why": why + "; canon, needs a human"})
+            elif lesson.state == "shadow":
+                out["rejected"].append(row)
+                if not dry:
+                    _append({"id": lesson.id, "ev": "reject", "actor": "reverify", "from": "shadow",
+                             "reason": why})
+            else:
+                out["retired"].append(row)
+                if not dry:
+                    _append({"id": lesson.id, "ev": "retire", "actor": "reverify", "from": lesson.state,
+                             "reason": "false_positive", "note": why})
+        elif lesson.state in ("enforced", "canon") and (wn > 0 or (rn < ATTEST_MIN_COUNT or ro < ATTEST_MIN_OUTLETS)
+                                                          or (ext and ext.get("listed"))):
+            if wn > 0:
+                why = f"the wrong form is not absent from human text: {wn} article(s), {wo} outlet(s)"
+            elif ext and ext.get("listed"):
+                why = f"listed by {ext.get('source') or 'an external source'}"
+            else:
+                why = f"the right form is not attested either: {rn} article(s), {ro} outlet(s)"
+            row.update(verdict="unsupported", why=why)
+            if lesson.state == "canon":
+                out["flagged"].append({**row, "why": why + "; canon, needs a human"})
+            else:
+                out["demoted"].append(row)
+                if not dry:
+                    _append({"id": lesson.id, "ev": "demote", "actor": "reverify", "reason": why})
+        elif wn == 0 and rn >= ATTEST_MIN_COUNT and ro >= ATTEST_MIN_OUTLETS:
+            row.update(verdict="confirmed", why=f"the wrong form is absent; the right form is in {rn} articles")
+            out["confirmed"].append(row)
+            if not dry:
+                _append({"id": lesson.id, "ev": "attest", "actor": "reverify", "wrong_n": wn, "right_n": rn,
+                         "outlets": ro, "index_tokens": tokens, "at": _ts(now),
+                         # an attest event replaces the dict: keep the stamp promote_due waits for
+                         "clean_replay_at": (lesson.attest or {}).get("clean_replay_at")})
+        else:  # a shadow lesson that is weak but harmless: it stays a warning and is reported
+            row.update(verdict="weak", why=(f"wrong form in {wn} article(s)" if wn
+                                            else "the right form is not attested"))
+            out["flagged"].append(row)
+        log.append({"ts": _ts(now), **row})
+    if log and not dry:
+        with _lock, reverify_log_path().open("a", encoding="utf-8") as fh:
+            for r in log:
+                fh.write(json.dumps(r, ensure_ascii=False) + "\n")
+    if (out["demoted"] or out["retired"] or out["rejected"]) and not dry:
+        compile()
+    return out
+
+
 # The compiled table --------------------------------------------------------------------------------------------
 
 def build_table() -> tuple[dict, dict[str, str]]:
