@@ -114,13 +114,13 @@
      "held": 0
     },
     "site_summary": {
-     "checked": 26,
+     "checked": 28,
      "errors": 0,
      "fixed": 0,
      "held": 0
     },
     "site_topic": {
-     "checked": 30,
+     "checked": 42,
      "errors": 0,
      "fixed": 0,
      "held": 0
@@ -141,19 +141,19 @@
    "review": {
     "hourly": {
      "accepted": 1,
-     "calls": 3,
-     "chars": 15786,
+     "calls": 4,
+     "chars": 16047,
      "confirmed": 0,
      "demoted": 0,
      "failed_runs": 0,
      "proposed": 1,
-     "records": 75,
+     "records": 77,
      "refused": 0,
      "retired": 0,
-     "runs": 3
+     "runs": 4
     }
    }
   }
  },
- "updated": "2026-12-18T02:21:48+04:00"
+ "updated": "2026-12-18T03:20:44+04:00"
 }
