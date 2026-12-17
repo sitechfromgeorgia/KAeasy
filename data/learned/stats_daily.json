@@ -2,14 +2,26 @@
  "days": {
   "2026-12-17": {
    "gates": {
-    "site_summary": {
-     "checked": 58,
+    "facebook": {
+     "checked": 2,
      "errors": 0,
      "fixed": 0,
      "held": 0
     },
+    "site_summary": {
+     "checked": 61,
+     "errors": 0,
+     "fixed": 1,
+     "held": 0
+    },
     "site_topic": {
-     "checked": 63,
+     "checked": 75,
+     "errors": 0,
+     "fixed": 0,
+     "held": 0
+    },
+    "telegram": {
+     "checked": 4,
      "errors": 0,
      "fixed": 0,
      "held": 0
@@ -18,16 +30,16 @@
    "review": {
     "hourly": {
      "accepted": 15,
-     "calls": 8,
-     "chars": 85249,
+     "calls": 9,
+     "chars": 86051,
      "confirmed": 0,
      "demoted": 0,
      "failed_runs": 0,
      "proposed": 16,
-     "records": 441,
+     "records": 447,
      "refused": 1,
      "retired": 0,
-     "runs": 6
+     "runs": 7
     },
     "reverify": {
      "accepted": 0,
@@ -45,5 +57,5 @@
    }
   }
  },
- "updated": "2026-12-17T07:21:35+04:00"
+ "updated": "2026-12-17T08:21:37+04:00"
 }
