@@ -905,3 +905,5 @@
 {"ts": 1797471607, "wrong": "ინსტარამზე", "right": "ინსტაგრამზე", "reason": "ბეჭდვითი შეცდომაა, გამოტოვებულია ასო „გ“", "category": "lexical", "agent": "corpus-review"}
 {"ts": 1797471607, "wrong": "მიყავთ", "right": "მიჰყავთ", "reason": "არასწორი ზმნური ფორმაა, აკლია „ჰ“ პრეფიქსი", "category": "lexical", "agent": "corpus-review"}
 {"ts": 1797495754, "wrong": "ბუნესტაგში", "right": "ბუნდესტაგში", "reason": "აკლია ასო „დ“; სწორი ფორმაა „ბუნდესტაგი“ (ბუნდესტაგში).", "category": "lexical", "agent": "corpus-review"}
+{"ts": 1797502926, "wrong": "ოპოზოციური", "right": "ოპოზიციური", "reason": "ქართულში ასეთი სიტყვა არ არსებობს; ასო „ი“-ს ნაცვლად „ო“ წერია.", "category": "lexical", "agent": "corpus-review"}
+{"ts": 1797502926, "wrong": "ავტორიტატული", "right": "ავტორიტარული", "reason": "ქართულში „ავტორიტატული“ არ არსებობს; სწორი ფორმაა „ავტორიტარული“.", "category": "lexical", "agent": "corpus-review"}
