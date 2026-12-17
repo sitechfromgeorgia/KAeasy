@@ -33,3 +33,4 @@ def kaeasy():
 @pytest.fixture(autouse=True)
 def _data_dir(tmp_path, monkeypatch):
     monkeypatch.setenv("KAEASY_DATA_DIR", str(tmp_path / "data"))
+    monkeypatch.setenv("KAEASY_SHIPPED_LEARNED", "0")  # tests see only what they compile themselves

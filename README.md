@@ -54,6 +54,19 @@ ln -s /root/.hermes/shared-plugins/kaeasy /root/.hermes/profiles/<profile>/plugi
 Shared learning across the fleet: set `KAEASY_DATA_DIR` to one directory for every profile (for example
 `/root/.hermes/shared-knowledge/kaeasy`). Without it, each profile keeps its own memory in Hermes' plugin data dir.
 
+## Staying up to date (other projects)
+
+KAeasy learns every hour on the tbilisi.today host: Antigravity reads what was published, the evidence check accepts or
+refuses each new pair, and `scripts/learned_sync.py` commits the compiled rules to `data/learned/` and pushes them here
+(one version per day, see `CHANGELOG.md`). A project that uses KAeasy only has to pull:
+
+```bash
+git -C /path/to/kaeasy pull --ff-only     # e.g. from a daily cron
+```
+
+The linter reads the live table in its data directory when that host learns on its own, and otherwise the snapshot in
+`data/learned/learned_forms.json`, so a fresh clone enforces the same learned rules as the host that taught them.
+
 ## Linter outside Hermes
 
 ```bash

@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import sys
 from dataclasses import asdict, dataclass
@@ -183,10 +184,19 @@ def _memory_module():
 
 
 def _learned_path() -> Path | None:
+    """The live compiled table in the data directory. A host without one (a fresh clone of the GitHub repo, another
+    project, a profile with its own empty plugin data dir) reads the snapshot the repo ships in `data/learned/`,
+    which the hourly sync refreshes, so every consumer that pulls the repo gets the learned rules."""
     try:
-        return _memory_module().data_dir() / "learned_forms.json"
+        live = _memory_module().data_dir() / "learned_forms.json"
     except Exception:
-        return None
+        live = None
+    if live is not None and live.exists():
+        return live
+    if os.environ.get("KAEASY_SHIPPED_LEARNED", "1") == "0":  # the test suite isolates itself from the snapshot
+        return live
+    shipped = Path(__file__).resolve().parent / "data" / "learned" / "learned_forms.json"
+    return shipped if shipped.exists() else live
 
 
 def learned_tables() -> dict:
