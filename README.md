@@ -67,6 +67,27 @@ git -C /path/to/kaeasy pull --ff-only     # e.g. from a daily cron
 The linter reads the live table in its data directory when that host learns on its own, and otherwise the snapshot in
 `data/learned/learned_forms.json`, so a fresh clone enforces the same learned rules as the host that taught them.
 
+## Writer card (for any model that writes Georgian)
+
+`prompt.py` builds the text a model should read **before** it writes public Georgian: the ten rules of
+`skills/georgian-writing/SKILL.md` ("The ten rules broken most often"), then the most frequent learned wrong -> right
+pairs of the shared memory (only rows a language job produced: agents `corpus-review`, `human`, `teacher`; 1 to 4
+words; retired lessons and the `tt-shorts` context-edit rows never appear). No model call, no network.
+
+```python
+from kaeasy.prompt import writer_card          # or load prompt.py by file path
+system_prompt += "\n\n" + writer_card(limit=15, max_chars=2500)   # '' on any error, never raises
+```
+
+```bash
+python prompt.py --print [--limit 15] [--max-chars 2500]   # for shell, JS, any non-Python consumer
+python prompt.py                                           # only the size in characters
+```
+
+The rules always come first and whole; learned pairs follow one per line while they fit in `max_chars` (about 1,900
+characters in all today). Order is stable for the same memory, so prompt caches stay warm. The card is advice for the
+writer, not a gate: still run `lint.py --strict` on the result.
+
 ## Linter outside Hermes
 
 ```bash
