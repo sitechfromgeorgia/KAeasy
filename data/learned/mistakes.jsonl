@@ -904,3 +904,4 @@
 {"ts": 1797471607, "wrong": "მეტაურის", "right": "მეთაურის", "reason": "ბეჭდვითი შეცდომა: „თ“-ს ნაცვლად წერია „ტ“, სიტყვა „მეტაური“ ქართულში არ არსებობს.", "category": "lexical", "agent": "corpus-review"}
 {"ts": 1797471607, "wrong": "ინსტარამზე", "right": "ინსტაგრამზე", "reason": "ბეჭდვითი შეცდომაა, გამოტოვებულია ასო „გ“", "category": "lexical", "agent": "corpus-review"}
 {"ts": 1797471607, "wrong": "მიყავთ", "right": "მიჰყავთ", "reason": "არასწორი ზმნური ფორმაა, აკლია „ჰ“ პრეფიქსი", "category": "lexical", "agent": "corpus-review"}
+{"ts": 1797495754, "wrong": "ბუნესტაგში", "right": "ბუნდესტაგში", "reason": "აკლია ასო „დ“; სწორი ფორმაა „ბუნდესტაგი“ (ბუნდესტაგში).", "category": "lexical", "agent": "corpus-review"}
