@@ -3,9 +3,9 @@
   "2026-12-17": {
    "gates": {
     "facebook": {
-     "checked": 227,
+     "checked": 266,
      "errors": 0,
-     "fixed": 46,
+     "fixed": 55,
      "held": 2
     },
     "kf_site_fix": {
@@ -27,21 +27,21 @@
      "held": 0
     },
     "site_summary": {
-     "checked": 414,
+     "checked": 441,
      "errors": 0,
      "fixed": 2,
      "held": 1
     },
     "site_topic": {
-     "checked": 195,
+     "checked": 207,
      "errors": 0,
      "fixed": 0,
      "held": 0
     },
     "telegram": {
-     "checked": 276,
+     "checked": 306,
      "errors": 0,
-     "fixed": 62,
+     "fixed": 69,
      "held": 1
     }
    },
@@ -60,17 +60,17 @@
      "runs": 1
     },
     "hourly": {
-     "accepted": 27,
-     "calls": 25,
-     "chars": 251839,
+     "accepted": 29,
+     "calls": 26,
+     "chars": 259821,
      "confirmed": 0,
      "demoted": 0,
      "failed_runs": 1,
-     "proposed": 28,
-     "records": 1096,
-     "refused": 1,
+     "proposed": 31,
+     "records": 1154,
+     "refused": 2,
      "retired": 0,
-     "runs": 24
+     "runs": 25
     },
     "reverify": {
      "accepted": 0,
@@ -88,5 +88,5 @@
    }
   }
  },
- "updated": "2026-12-17T18:23:28+04:00"
+ "updated": "2026-12-17T19:23:02+04:00"
 }
