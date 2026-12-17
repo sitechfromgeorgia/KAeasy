@@ -919,3 +919,7 @@
 {"ts": 1797520980, "wrong": "მოკლით", "right": "მოკვლით", "reason": "ასო „ვ“ არის გამოტოვებული; „მოკლით“ შეცდომაა, სწორია „მოკვლით“.", "category": "lexical", "agent": "corpus-review"}
 {"ts": 1797524557, "wrong": "ესტონეშთი", "right": "ესტონეთში", "reason": "ასოები „თ“ და „შ“ არეულია; სწორი ფორმაა „ესტონეთში“.", "category": "lexical", "agent": "corpus-review"}
 {"ts": 1797528103, "wrong": "ეკონონიკა", "right": "ეკონომიკა", "reason": "ბეჭდვითი შეცდომა, სიტყვა „ეკონონიკა“ არ არსებობს, სწორია „ეკონომიკა“", "category": "lexical", "agent": "corpus-review"}
+{"ts": 1797531165, "wrong": "თვით", "right": "თვეით", "reason": "ვიდეოს სცენარის რედაქტორის ჩასწორება", "category": "style", "agent": "tt-shorts"}
+{"ts": 1797531165, "wrong": "კალამ", "right": "კალასმა", "reason": "ვიდეოს სცენარის რედაქტორის ჩასწორება", "category": "style", "agent": "tt-shorts"}
+{"ts": 1797531177, "wrong": "აქვს", "right": "ჰყავს", "reason": "ვიდეოს სცენარის რედაქტორის ჩასწორება", "category": "style", "agent": "tt-shorts"}
+{"ts": 1797531704, "wrong": "უადასტურებს", "right": "უდასტურებს", "reason": "ზმნის ფორმა „უადასტურებს“ ქართულში არ არსებობს; სწორი ფორმაა „უდასტურებს“.", "category": "lexical", "agent": "corpus-review"}
