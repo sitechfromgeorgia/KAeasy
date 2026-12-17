@@ -761,3 +761,10 @@
 {"ts": "2026-12-17T05:40:09+04:00", "ev": "promote", "id": "L2abc7ef3", "by": "auto", "to": "shadow", "why": "not in 325321 indexed words; the correction is in 2102 articles"}
 {"ts": "2026-12-17T05:40:09+04:00", "ev": "attest", "id": "L32d47f71", "by": "auto", "wrong_n": 0, "right_n": 36, "outlets": 4, "index_tokens": 14093545}
 {"ts": "2026-12-17T05:40:09+04:00", "ev": "promote", "id": "L32d47f71", "by": "auto", "to": "shadow", "why": "not in 325321 indexed words; the correction is in 36 articles"}
+{"ts": "2026-12-17T07:12:06+04:00", "id": "L81ba69c1", "ev": "attest", "actor": "reverify", "wrong_n": 0, "right_n": 17, "outlets": 5, "index_tokens": 14093545, "at": "2026-12-17T07:12:06+04:00"}
+{"ts": "2026-12-17T07:12:06+04:00", "id": "L41f52c1c", "ev": "attest", "actor": "reverify", "wrong_n": 0, "right_n": 3152, "outlets": 104, "index_tokens": 14093545, "at": "2026-12-17T07:12:06+04:00"}
+{"ts": "2026-12-17T07:12:06+04:00", "id": "L8a95dec9", "ev": "attest", "actor": "reverify", "wrong_n": 0, "right_n": 472, "outlets": 13, "index_tokens": 14093545, "at": "2026-12-17T07:12:06+04:00"}
+{"ts": "2026-12-17T07:12:06+04:00", "id": "L28d56742", "ev": "attest", "actor": "reverify", "wrong_n": 0, "right_n": 1226, "outlets": 36, "index_tokens": 14093545, "at": "2026-12-17T07:12:06+04:00"}
+{"ts": "2026-12-17T07:12:06+04:00", "id": "Lee6141c0", "ev": "attest", "actor": "reverify", "wrong_n": 0, "right_n": 1220, "outlets": 35, "index_tokens": 14093545, "at": "2026-12-17T07:12:06+04:00"}
+{"ts": "2026-12-17T07:12:06+04:00", "id": "L2abc7ef3", "ev": "attest", "actor": "reverify", "wrong_n": 0, "right_n": 2102, "outlets": 136, "index_tokens": 14093545, "at": "2026-12-17T07:12:06+04:00"}
+{"ts": "2026-12-17T07:12:06+04:00", "id": "L32d47f71", "ev": "attest", "actor": "reverify", "wrong_n": 0, "right_n": 36, "outlets": 4, "index_tokens": 14093545, "at": "2026-12-17T07:12:06+04:00"}
