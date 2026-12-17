@@ -809,3 +809,4 @@
 {"ts": "2026-12-17T23:23:22+04:00", "ev": "promote", "id": "L93879297", "by": "auto", "to": "shadow", "why": "not in 325321 indexed words; the correction is in 114 articles"}
 {"ts": "2026-12-17T23:23:22+04:00", "ev": "attest", "id": "Ld8e08931", "by": "auto", "wrong_n": 0, "right_n": 1951, "outlets": 51, "index_tokens": 14093545}
 {"ts": "2026-12-17T23:23:22+04:00", "ev": "promote", "id": "Ld8e08931", "by": "auto", "to": "shadow", "why": "not in 325321 indexed words; the correction is in 1951 articles"}
+{"ts": "2026-12-18T00:23:55+04:00", "id": "L08029595", "actor": "corpus-review", "reader": "agy", "wrong": "მიუსაფარები", "right": "მიუსაფრები", "kind": "nonword", "category": "lexical", "why": "„მიუსაფარი“ კუმშვადი სიტყვაა და ებიან მრავლობითში ფუძე იკუმშება — სწორი ფორმაა „მიუსაფრები“.", "quote": "ცვლილებების მომხრეები სოციალურ ქსელში წერენ, რომ ძაღლების მოყვარულებს შეუძლიათ სახლში შეიფარონ მიუსაფარები.", "corpus_key": "2026-12-18", "ev": "propose"}
