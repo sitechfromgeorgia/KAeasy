@@ -188,19 +188,19 @@
   "2026-12-19": {
    "gates": {
     "facebook_video": {
-     "checked": 2,
+     "checked": 4,
      "errors": 0,
      "fixed": 0,
      "held": 0
     },
     "site_summary": {
-     "checked": 23,
+     "checked": 28,
      "errors": 0,
      "fixed": 0,
-     "held": 9
+     "held": 13
     },
     "site_topic": {
-     "checked": 30,
+     "checked": 42,
      "errors": 0,
      "fixed": 0,
      "held": 0
@@ -212,7 +212,7 @@
      "held": 0
     },
     "telegram_video": {
-     "checked": 1,
+     "checked": 2,
      "errors": 0,
      "fixed": 0,
      "held": 0
@@ -221,5 +221,5 @@
    "review": {}
   }
  },
- "updated": "2026-12-19T02:21:44+04:00"
+ "updated": "2026-12-19T03:20:57+04:00"
 }
