@@ -942,3 +942,5 @@
 {"ts": 1797557277, "wrong": "ესტონეშთი", "right": "ესტონეთში", "reason": "ასოების გადანაცვლება (ბეჭდვითი შეცდომა)", "category": "lexical", "agent": "corpus-review"}
 {"ts": 1797557277, "wrong": "ირააკლი", "right": "ირაკლი", "reason": "ზედმეტი ასო „ა“ (ბეჭდვითი შეცდომა)", "category": "lexical", "agent": "corpus-review"}
 {"ts": 1797567112, "wrong": "სტიპენდიები", "right": "სტიპენდიების", "reason": "ვიდეოს სცენარის რედაქტორის ჩასწორება", "category": "style", "agent": "tt-shorts"}
+{"ts": 1797581653, "wrong": "საწარმოები საჭიროებდნენ", "right": "საწარმოებს", "reason": "ვიდეოს სცენარის რედაქტორის ჩასწორება", "category": "style", "agent": "tt-shorts"}
+{"ts": 1797581653, "wrong": "შველას", "right": "შველა სჭირდებოდა", "reason": "ვიდეოს სცენარის რედაქტორის ჩასწორება", "category": "style", "agent": "tt-shorts"}
