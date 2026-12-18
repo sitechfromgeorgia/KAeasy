@@ -832,3 +832,4 @@
 {"ts": "2026-12-18T07:13:58+04:00", "id": "Lfe8290c3", "ev": "attest", "actor": "reverify", "wrong_n": 0, "right_n": 283, "outlets": 12, "index_tokens": 14292635, "at": "2026-12-18T07:13:58+04:00"}
 {"ts": "2026-12-18T07:13:58+04:00", "id": "L1c2e4f33", "ev": "attest", "actor": "reverify", "wrong_n": 0, "right_n": 56, "outlets": 10, "index_tokens": 14292635, "at": "2026-12-18T07:13:58+04:00"}
 {"ts": "2026-12-18T07:13:58+04:00", "id": "Ld0134546", "ev": "attest", "actor": "reverify", "wrong_n": 0, "right_n": 12442, "outlets": 297, "index_tokens": 14292635, "at": "2026-12-18T07:13:58+04:00"}
+{"ts": "2026-12-18T13:55:23+04:00", "id": "L9fc5dbf3", "actor": "tbilisi", "wrong": "მნიშნელოვანია", "right": "მნიშვნელოვანია", "kind": "form", "category": "lexical", "why": "ორთოგრაფია: ვ აკლია; წყაროდან summary-ში გადმოვიდა (cluster 150003)", "quote": "ბერა ივანიშვილის ინიციატივა ძალიან მნიშნელოვანია", "ev": "propose"}
