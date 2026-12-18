@@ -941,3 +941,4 @@
 {"ts": 1797557277, "wrong": "იქნას", "right": "იქნეს", "reason": "ფორმა „იქნას“ ყოველთვის არასწორია ქართულში; სწორი ფორმაა „იქნეს“.", "category": "lexical", "agent": "corpus-review"}
 {"ts": 1797557277, "wrong": "ესტონეშთი", "right": "ესტონეთში", "reason": "ასოების გადანაცვლება (ბეჭდვითი შეცდომა)", "category": "lexical", "agent": "corpus-review"}
 {"ts": 1797557277, "wrong": "ირააკლი", "right": "ირაკლი", "reason": "ზედმეტი ასო „ა“ (ბეჭდვითი შეცდომა)", "category": "lexical", "agent": "corpus-review"}
+{"ts": 1797567112, "wrong": "სტიპენდიები", "right": "სტიპენდიების", "reason": "ვიდეოს სცენარის რედაქტორის ჩასწორება", "category": "style", "agent": "tt-shorts"}
