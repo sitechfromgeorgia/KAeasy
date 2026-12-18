@@ -108,9 +108,9 @@
      "held": 0
     },
     "facebook": {
-     "checked": 219,
+     "checked": 248,
      "errors": 0,
-     "fixed": 39,
+     "fixed": 42,
      "held": 1
     },
     "facebook_video": {
@@ -132,21 +132,21 @@
      "held": 0
     },
     "site_summary": {
-     "checked": 962,
+     "checked": 1006,
      "errors": 0,
      "fixed": 6,
      "held": 1
     },
     "site_topic": {
-     "checked": 198,
+     "checked": 210,
      "errors": 0,
      "fixed": 0,
      "held": 0
     },
     "telegram": {
-     "checked": 225,
+     "checked": 258,
      "errors": 0,
-     "fixed": 45,
+     "fixed": 49,
      "held": 0
     },
     "telegram_video": {
@@ -186,5 +186,5 @@
    }
   }
  },
- "updated": "2026-12-18T16:21:32+04:00"
+ "updated": "2026-12-18T17:20:35+04:00"
 }
