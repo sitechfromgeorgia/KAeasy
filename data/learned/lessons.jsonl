@@ -827,3 +827,8 @@
 {"ts": "2026-12-18T05:27:58+04:00", "ev": "promote", "id": "L1c2e4f33", "by": "auto", "to": "shadow", "why": "not in 327689 indexed words; the correction is in 56 articles"}
 {"ts": "2026-12-18T05:27:58+04:00", "ev": "attest", "id": "Ld0134546", "by": "auto", "wrong_n": 0, "right_n": 12442, "outlets": 297, "index_tokens": 14292635}
 {"ts": "2026-12-18T05:27:58+04:00", "ev": "promote", "id": "Ld0134546", "by": "auto", "to": "shadow", "why": "not in 327689 indexed words; the correction is in 12442 articles"}
+{"ts": "2026-12-18T07:13:58+04:00", "id": "Leb64d498", "ev": "attest", "actor": "reverify", "wrong_n": 0, "right_n": 33, "outlets": 6, "index_tokens": 14292635, "at": "2026-12-18T07:13:58+04:00"}
+{"ts": "2026-12-18T07:13:58+04:00", "id": "Lceb80521", "ev": "attest", "actor": "reverify", "wrong_n": 0, "right_n": 179, "outlets": 9, "index_tokens": 14292635, "at": "2026-12-18T07:13:58+04:00"}
+{"ts": "2026-12-18T07:13:58+04:00", "id": "Lfe8290c3", "ev": "attest", "actor": "reverify", "wrong_n": 0, "right_n": 283, "outlets": 12, "index_tokens": 14292635, "at": "2026-12-18T07:13:58+04:00"}
+{"ts": "2026-12-18T07:13:58+04:00", "id": "L1c2e4f33", "ev": "attest", "actor": "reverify", "wrong_n": 0, "right_n": 56, "outlets": 10, "index_tokens": 14292635, "at": "2026-12-18T07:13:58+04:00"}
+{"ts": "2026-12-18T07:13:58+04:00", "id": "Ld0134546", "ev": "attest", "actor": "reverify", "wrong_n": 0, "right_n": 12442, "outlets": 297, "index_tokens": 14292635, "at": "2026-12-18T07:13:58+04:00"}
