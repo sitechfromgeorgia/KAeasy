@@ -279,14 +279,26 @@
   },
   "2026-12-20": {
    "gates": {
-    "site_summary": {
-     "checked": 9,
+    "facebook_video": {
+     "checked": 2,
      "errors": 0,
      "fixed": 0,
-     "held": 2
+     "held": 0
+    },
+    "site_summary": {
+     "checked": 18,
+     "errors": 0,
+     "fixed": 0,
+     "held": 6
     },
     "site_topic": {
-     "checked": 6,
+     "checked": 18,
+     "errors": 0,
+     "fixed": 0,
+     "held": 0
+    },
+    "telegram_video": {
+     "checked": 1,
      "errors": 0,
      "fixed": 0,
      "held": 0
@@ -295,5 +307,5 @@
    "review": {}
   }
  },
- "updated": "2026-12-20T00:20:26+04:00"
+ "updated": "2026-12-20T01:21:23+04:00"
 }
