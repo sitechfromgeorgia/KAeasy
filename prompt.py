@@ -9,13 +9,21 @@ or a lesson learned reaches every writer with no copy of it anywhere else.
 The card is the ten rules of skills/georgian-writing/SKILL.md ("The ten rules broken most often"), then the
 learned wrong -> right pairs of the shared mistakes memory. No model call, no network.
 
-Which pairs: only rows a language job produced (LEARNED_AGENTS) and only 1-4 word pairs, the same filter veasy's
-prompt has used since 2026-11. The memory also holds hundreds of editor-pass diffs (agent tt-shorts) that are context
-edits ("შემდეგ -> შედეგად"); shown as advice they teach a writer to swap a correct word for an unrelated one.
-memory.top() already drops those and the retired or rejected lessons.
+Which pairs: only rows a language job produced (LEARNED_AGENTS). The memory also holds hundreds of editor-pass diffs
+(agent tt-shorts) that are context edits ("შემდეგ -> შედეგად"); shown as advice they teach a writer to swap a correct
+word for an unrelated one. memory.top() already drops those and the retired or rejected lessons.
 
-The card is bounded: the rules always come first and whole, then pairs one line each while they fit in max_chars.
-Order is stable (memory.top: count, then newest), so the same memory gives the same card, which keeps prompt caches warm.
+Order (2026-12-20): explained lessons first, then frequent pairs. The owner's goal for KAeasy is that a mistake
+corrected today does not come back tomorrow. Ordered by frequency alone the card was fifteen one-word source typos
+(„პოლციიის -> პოლიციის“: all 428 trusted rows were the corpus review's lexical findings), so a grammar correction
+learned once, like the owner's „თანხა თაღლითურად დაეფარა -> თანხას თაღლითურად დაეუფლა“, could never reach a writer.
+Now a correction by a person or a teacher (TEACHING_AGENTS, any category), or a grammar finding of any trusted lane
+(GRAMMAR_KINDS), leads: 1-5 words, newest first, at most LESSON_SLOTS, each with its one-line reason. The frequent
+1-4 word pairs fill the rest as before (memory.top: count, then newest). Each pool is grouped among its own lanes,
+so a pair an untrusted agent happened to record first cannot hide a later teacher's correction of it.
+
+The card is bounded: the rules always come first and whole, then one line per row while they fit in max_chars.
+Order is stable for the same memory, so the same memory gives the same card, which keeps prompt caches warm.
 """
 from __future__ import annotations
 
@@ -27,6 +35,12 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 LEARNED_AGENTS = frozenset({"corpus-review", "human", "teacher"})
+TEACHING_AGENTS = frozenset({"human", "teacher"})  # explained corrections: a person, or a reviewing teacher model
+GRAMMAR_KINDS = frozenset({"case", "verb", "agreement", "postposition", "word_order", "calque"})
+LESSON_SLOTS = 8         # explained lessons that may lead the card
+LESSON_MAX_WORDS = 5     # a grammar lesson needs its governing word, so one more than a plain pair
+PAIR_MAX_WORDS = 4
+REASON_CHARS = 90
 SKILL = HERE / "skills" / "georgian-writing" / "SKILL.md"
 
 RULES_HEADER = "Georgian: the ten rules broken most often (kaeasy):"
@@ -58,21 +72,68 @@ def ten_rules() -> str:
     return m.group(1).strip() if m else ""
 
 
-def learned_pairs(limit: int = 15) -> list[tuple[str, str]]:
-    """(wrong, right) pairs worth showing a writer: language-job rows, 1-4 words, most frequent first."""
+def _short(text: object, n: int = REASON_CHARS) -> str:
+    t = re.sub(r"\s+", " ", str(text or "")).strip()
+    if len(t) <= n:
+        return t
+    cut = t[:n].rsplit(" ", 1)[0].rstrip(" ,;:")
+    return (cut or t[:n]) + "…"
+
+
+def _words(text: str) -> int:
+    return len(text.split())
+
+
+def learned_lessons(limit: int = 15) -> list[dict]:
+    """The card's learned rows in order, each {"wrong", "right", "reason", "lesson"}: explained lessons first (newest
+    first, at most LESSON_SLOTS, 1-LESSON_MAX_WORDS words, with their reason), then frequent pairs (1-PAIR_MAX_WORDS
+    words, memory.top order, no reason). One row per wrong form: a lesson's correction wins over a pair's."""
     try:
-        rows = _memory().top(200) or []
+        limit = max(0, int(limit))
+    except (TypeError, ValueError):
+        return []
+    if not limit:
+        return []
+    try:
+        mem = _memory()
+        trusted = tuple(sorted(LEARNED_AGENTS))
+        pools = [mem.top(100, agents=tuple(sorted(TEACHING_AGENTS))) or []]
+        pools += [mem.top(100, category=kind, agents=trusted) or [] for kind in sorted(GRAMMAR_KINDS)]
+        frequent = mem.top(200, agents=trusted) or []
     except Exception:
         return []
-    out: list[tuple[str, str]] = []
-    for r in rows:
+    seen: set[str] = set()
+    lessons: list[dict] = []
+    for pool in pools:
+        for r in pool:
+            r = r or {}
+            wrong, right = str(r.get("wrong") or "").strip(), str(r.get("right") or "").strip()
+            if not wrong or not right or not 1 <= _words(wrong) <= LESSON_MAX_WORDS:
+                continue
+            if wrong.casefold() in seen:
+                continue
+            seen.add(wrong.casefold())
+            lessons.append({"wrong": wrong, "right": right, "reason": _short(r.get("reason")), "lesson": True,
+                            "ts": int(r.get("ts") or 0)})
+    lessons.sort(key=lambda d: -d["ts"])  # newest first; the sort is stable, so ties keep memory.top's order
+    out = [{k: d[k] for k in ("wrong", "right", "reason", "lesson")} for d in lessons[: min(LESSON_SLOTS, limit)]]
+    for r in frequent:
         if len(out) >= limit:
             break
         r = r or {}
         wrong, right = str(r.get("wrong") or "").strip(), str(r.get("right") or "").strip()
-        if str(r.get("agent") or "") in LEARNED_AGENTS and wrong and right and 1 <= len(wrong.split()) <= 4:
-            out.append((wrong, right))
+        if not wrong or not right or not 1 <= _words(wrong) <= PAIR_MAX_WORDS or wrong.casefold() in seen:
+            continue
+        if str(r.get("agent") or "") not in LEARNED_AGENTS:
+            continue
+        seen.add(wrong.casefold())
+        out.append({"wrong": wrong, "right": right, "reason": "", "lesson": False})
     return out
+
+
+def learned_pairs(limit: int = 15) -> list[tuple[str, str]]:
+    """(wrong, right) in card order (learned_lessons without the reasons); kept for callers of the old API."""
+    return [(d["wrong"], d["right"]) for d in learned_lessons(limit)]
 
 
 def writer_card(limit: int = 15, max_chars: int = 2500) -> str:
@@ -84,8 +145,8 @@ def writer_card(limit: int = 15, max_chars: int = 2500) -> str:
         parts = [RULES_HEADER + "\n" + rules] if rules else []
         card = "\n\n".join(parts)
         lines: list[str] = []
-        for wrong, right in learned_pairs(limit):
-            line = f"- ❌ {wrong} → ✅ {right}"
+        for row in learned_lessons(limit):
+            line = f"- ❌ {row['wrong']} → ✅ {row['right']}" + (f" ({row['reason']})" if row.get("reason") else "")
             candidate = "\n\n".join(parts + [MISTAKES_HEADER + "\n" + "\n".join(lines + [line])])
             if len(candidate) > max_chars:
                 break
@@ -100,7 +161,7 @@ def writer_card(limit: int = 15, max_chars: int = 2500) -> str:
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="Print the KAeasy writer card (ten rules + learned mistakes).")
     ap.add_argument("--print", dest="show", action="store_true", help="print the card to stdout")
-    ap.add_argument("--limit", type=int, default=15, help="most learned pairs to show (default 15)")
+    ap.add_argument("--limit", type=int, default=15, help="most learned rows to show (default 15)")
     ap.add_argument("--max-chars", type=int, default=2500, help="card size cap (default 2500)")
     args = ap.parse_args(argv)
     card = writer_card(args.limit, args.max_chars)
