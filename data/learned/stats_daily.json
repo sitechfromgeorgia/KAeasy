@@ -188,13 +188,13 @@
   "2026-12-19": {
    "gates": {
     "facebook": {
-     "checked": 84,
+     "checked": 100,
      "errors": 0,
-     "fixed": 15,
+     "fixed": 20,
      "held": 0
     },
     "facebook_video": {
-     "checked": 16,
+     "checked": 18,
      "errors": 0,
      "fixed": 0,
      "held": 0
@@ -206,25 +206,25 @@
      "held": 0
     },
     "site_summary": {
-     "checked": 203,
+     "checked": 226,
      "errors": 0,
      "fixed": 1,
-     "held": 61
+     "held": 65
     },
     "site_topic": {
-     "checked": 186,
+     "checked": 198,
      "errors": 0,
      "fixed": 0,
      "held": 0
     },
     "telegram": {
-     "checked": 86,
+     "checked": 100,
      "errors": 0,
-     "fixed": 12,
+     "fixed": 16,
      "held": 0
     },
     "telegram_video": {
-     "checked": 7,
+     "checked": 8,
      "errors": 0,
      "fixed": 0,
      "held": 0
@@ -247,5 +247,5 @@
    }
   }
  },
- "updated": "2026-12-19T15:20:50+04:00"
+ "updated": "2026-12-19T16:21:15+04:00"
 }
