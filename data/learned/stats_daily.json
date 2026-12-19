@@ -194,13 +194,13 @@
      "held": 0
     },
     "facebook": {
-     "checked": 136,
+     "checked": 147,
      "errors": 0,
-     "fixed": 26,
+     "fixed": 30,
      "held": 0
     },
     "facebook_video": {
-     "checked": 20,
+     "checked": 22,
      "errors": 0,
      "fixed": 0,
      "held": 0
@@ -224,25 +224,25 @@
      "held": 0
     },
     "site_summary": {
-     "checked": 300,
+     "checked": 322,
      "errors": 0,
-     "fixed": 1,
-     "held": 81
+     "fixed": 2,
+     "held": 85
     },
     "site_topic": {
-     "checked": 246,
+     "checked": 258,
      "errors": 0,
      "fixed": 0,
      "held": 0
     },
     "telegram": {
-     "checked": 142,
+     "checked": 155,
      "errors": 0,
-     "fixed": 22,
+     "fixed": 29,
      "held": 0
     },
     "telegram_video": {
-     "checked": 9,
+     "checked": 10,
      "errors": 0,
      "fixed": 0,
      "held": 0
@@ -278,5 +278,5 @@
    }
   }
  },
- "updated": "2026-12-19T20:21:39+04:00"
+ "updated": "2026-12-19T21:21:11+04:00"
 }
