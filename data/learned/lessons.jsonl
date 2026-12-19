@@ -860,3 +860,5 @@
 {"ts": "2026-12-19T05:19:56+04:00", "ev": "reject", "id": "Lcb70ef16", "by": "auto", "reason": "attested in human text: 94 articles, 10 outlets", "attest": {"wrong_n": 94, "right_n": 648, "outlets": 10, "index_tokens": 14452462}}
 {"ts": "2026-12-19T05:19:56+04:00", "ev": "attest", "id": "L71eb367c", "by": "auto", "wrong_n": 0, "right_n": 6, "outlets": 3, "index_tokens": 14452462}
 {"ts": "2026-12-19T05:19:56+04:00", "ev": "promote", "id": "L71eb367c", "by": "auto", "to": "shadow", "why": "not in 329994 indexed words; the correction is in 6 articles"}
+{"ts": "2026-12-19T07:10:19+04:00", "id": "L055c23b0", "ev": "attest", "actor": "reverify", "wrong_n": 0, "right_n": 102, "outlets": 6, "index_tokens": 14452462, "at": "2026-12-19T07:10:19+04:00"}
+{"ts": "2026-12-19T07:10:19+04:00", "id": "L71eb367c", "ev": "attest", "actor": "reverify", "wrong_n": 0, "right_n": 6, "outlets": 3, "index_tokens": 14452462, "at": "2026-12-19T07:10:19+04:00"}
