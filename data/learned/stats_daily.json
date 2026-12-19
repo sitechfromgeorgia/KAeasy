@@ -199,14 +199,20 @@
      "fixed": 0,
      "held": 0
     },
-    "site_summary": {
-     "checked": 50,
+    "site_analysis": {
+     "checked": 6,
      "errors": 0,
      "fixed": 0,
-     "held": 33
+     "held": 0
+    },
+    "site_summary": {
+     "checked": 57,
+     "errors": 0,
+     "fixed": 0,
+     "held": 37
     },
     "site_topic": {
-     "checked": 102,
+     "checked": 114,
      "errors": 0,
      "fixed": 0,
      "held": 0
@@ -241,5 +247,5 @@
    }
   }
  },
- "updated": "2026-12-19T08:20:23+04:00"
+ "updated": "2026-12-19T09:20:42+04:00"
 }
