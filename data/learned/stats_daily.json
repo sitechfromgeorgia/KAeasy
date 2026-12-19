@@ -279,26 +279,38 @@
   },
   "2026-12-20": {
    "gates": {
-    "facebook_video": {
+    "facebook": {
      "checked": 2,
      "errors": 0,
      "fixed": 0,
      "held": 0
     },
-    "site_summary": {
-     "checked": 18,
+    "facebook_video": {
+     "checked": 4,
      "errors": 0,
      "fixed": 0,
-     "held": 6
+     "held": 0
+    },
+    "site_summary": {
+     "checked": 25,
+     "errors": 0,
+     "fixed": 0,
+     "held": 10
     },
     "site_topic": {
-     "checked": 18,
+     "checked": 30,
+     "errors": 0,
+     "fixed": 0,
+     "held": 0
+    },
+    "telegram": {
+     "checked": 2,
      "errors": 0,
      "fixed": 0,
      "held": 0
     },
     "telegram_video": {
-     "checked": 1,
+     "checked": 2,
      "errors": 0,
      "fixed": 0,
      "held": 0
@@ -307,5 +319,5 @@
    "review": {}
   }
  },
- "updated": "2026-12-20T01:21:23+04:00"
+ "updated": "2026-12-20T02:20:27+04:00"
 }
