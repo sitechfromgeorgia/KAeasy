@@ -86,6 +86,10 @@ def test_detects(text, check):
     "არცერთი მოვიდა.",
     "არავინ არ იცის.",
     "არავინ არ იცის პასუხი.",
+    "ამაზონის ტომი 50 წლის განმავლობაში პირველად გამოვიდა კონტაქტზე.",
+    "ამაზონის ტროპიკული ტყეები იწვის.",
+    "ამაზონის აუზში გვალვაა.",
+    "მდინარე ამაზონზე ხიდი აშენდა.",
 ])
 def test_clean(text):
     assert lint.check_text(text) == []
@@ -275,3 +279,11 @@ def test_negation_and_split():
     # Exception: when ერთი is a numeral, e.g. ვერც ერთ ღამეს
     w3 = lint.check_text("ვერც ერთ ღამეს არ უძინია.")
     assert not any(f.check == "negation_split" for f in w3)
+
+
+@pytest.mark.parametrize("text", [
+    "ამაზონმა ახალი სერვისი გამოუშვა.",
+    "ამაზონის აქციები გაძვირდა.",
+])
+def test_amazon_the_company_is_still_flagged(text):
+    assert "translit" in checks(text)

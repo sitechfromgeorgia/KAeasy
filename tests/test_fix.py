@@ -39,6 +39,8 @@ def test_fixes(text, want):
     "მე-5 მუხლი ითვალისწინებს ჯარიმას.",
     "ვერცერთი შესრულდა.",
     "არცერთი მოვიდა.",
+    "ამაზონის ტომი პირველად გამოვიდა კონტაქტზე.",
+    "მდინარე ამაზონზე ხიდი აშენდა.",
 ])
 def test_leaves_correct_or_protected_text_alone(text):
     assert fix.fix_text(text) == (text, [])
@@ -84,3 +86,8 @@ def test_space_before_a_sentence_period_is_removed():
 def test_a_period_that_starts_a_token_keeps_its_space():
     for s in ("ფაილი .txt გაფართოებით", "დომენი .ge ზონაში", "მაჩვენებელი .5 იყო"):
         assert fix.fix_text(s)[0] == s
+
+
+def test_geographic_amazon_kept_and_the_company_fixed():
+    fixed, _ = fix.fix_text("ამაზონის ტყეები იწვის, ამაზონმა კი დახმარება გამოაცხადა.")
+    assert fixed == "ამაზონის ტყეები იწვის, Amazon-მა კი დახმარება გამოაცხადა."

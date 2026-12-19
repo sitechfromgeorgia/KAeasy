@@ -36,8 +36,17 @@ TRANSLIT = {
     "ტიკტოკ": "TikTok", "სპოტიფაი": "Spotify", "უბერ": "Uber", "ფაიზერ": "Pfizer",
     "კლაუდფლერ": "Cloudflare", "გითჰაბ": "GitHub", "სტრაიპ": "Stripe",
 }
+# Brand forms that are also place names. Next to one of these words the Georgian form is geography, not the company,
+# and stays as written: a fixer once turned „ამაზონის ტომი“, a rainforest tribe, into „Amazon-ის ტომი“ on a live
+# headline (2026-12-20). Lookbehinds are fixed width, one per spacing variant.
+NOT_BRAND_BEFORE = {"ამაზონ": r"(?<!მდინარე )(?<!მდინარე\xa0)"}
+NOT_BRAND_AFTER = {
+    "ამაზონ": r"(?!\s+(?:ტყ|ტროპიკ|ჯუნგლ|მდინარ|აუზ|ტომ|ინდიელ|მკვიდრ|აბორიგენ|სელვ|დაბლობ|ეკოსისტემ|ველურ))",
+}
 TRANSLIT_RE = {
-    ka: re.compile(r"(?<![ა-ჰ])" + re.escape(ka) + CASE_ENDINGS + r"(?![ა-ჰ])", re.IGNORECASE) for ka in TRANSLIT
+    ka: re.compile(r"(?<![ა-ჰ])" + NOT_BRAND_BEFORE.get(ka, "") + re.escape(ka) + CASE_ENDINGS + r"(?![ა-ჰ])"
+                   + NOT_BRAND_AFTER.get(ka, ""), re.IGNORECASE)
+    for ka in TRANSLIT
 }
 
 # 2. Calques from English (word-for-word translation) → natural Georgian.
