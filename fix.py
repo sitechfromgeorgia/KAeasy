@@ -51,6 +51,9 @@ def fix_text(text: str) -> tuple[str, list[str]]:
     sub(r"\b([A-Za-z][A-Za-z0-9.]*[A-Za-z0-9]) (მა|მ|ს|ით|ზე|ში|დან|მდე|ად|ები)(?![ა-ჰ])", r"\1-\2", "ending_hyphen")
     # Dashes are banned in Georgian copy (Edo's rule, 2026-09-25): ranges get a hyphen, asides a spaced hyphen.
     sub(r"(?<=\d)[–—](?=\d)", "-", "dash")
+    # An unspaced en dash joins a compound or a range (სამტრედია–გრიგოლეთის, VII–XII, კმ2–კმ5): a hyphen, not an aside.
+    # An unspaced em dash between words is usually an English-style aside and falls through to the spaced rule.
+    sub(r"(?<=[^\s\x00])–(?=[^\s\x00])", "-", "dash")
     sub(r"\s*[–—]\s*", " - ", "dash")
     # Ordinal day of month: 22-ე ნოემბრის, მე-22 ნოემბერს → 22 ნოემბერს. Day 1 stays 1-ლი.
     sub(rf"(?<![\w-])(?:მე-)?({MONTH_DAY})-ე\s+({MONTH_FORM})(?![ა-ჰ])", r"\1 \2", "ordinal_date")
