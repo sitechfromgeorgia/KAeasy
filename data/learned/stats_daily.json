@@ -359,6 +359,12 @@
      "fixed": 0,
      "held": 0
     },
+    "python -m unittest": {
+     "checked": 9,
+     "errors": 0,
+     "fixed": 1,
+     "held": 2
+    },
     "site_analysis": {
      "checked": 139,
      "errors": 0,
@@ -366,13 +372,13 @@
      "held": 0
     },
     "site_summary": {
-     "checked": 4,
+     "checked": 10,
      "errors": 0,
      "fixed": 0,
-     "held": 2
+     "held": 6
     },
     "site_topic": {
-     "checked": 6,
+     "checked": 18,
      "errors": 0,
      "fixed": 0,
      "held": 0
@@ -386,20 +392,20 @@
    },
    "review": {
     "hourly": {
-     "accepted": 1,
-     "calls": 1,
-     "chars": 9906,
+     "accepted": 2,
+     "calls": 9,
+     "chars": 87536,
      "confirmed": 0,
      "demoted": 0,
-     "failed_runs": 0,
-     "proposed": 1,
-     "records": 22,
+     "failed_runs": 1,
+     "proposed": 2,
+     "records": 70,
      "refused": 0,
      "retired": 0,
-     "runs": 1
+     "runs": 10
     }
    }
   }
  },
- "updated": "2026-12-21T00:22:21+04:00"
+ "updated": "2026-12-21T01:21:12+04:00"
 }
