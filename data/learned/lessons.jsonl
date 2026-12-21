@@ -944,3 +944,6 @@
 {"ts": "2026-12-21T14:22:22+04:00", "ev": "promote", "id": "L17c7ca4e", "by": "auto", "to": "shadow", "why": "not in 332033 indexed words; the correction is in 432 articles"}
 {"ts": "2026-12-21T14:22:22+04:00", "ev": "attest", "id": "Ld375348f", "by": "auto", "wrong_n": 0, "right_n": 95, "outlets": 17, "index_tokens": 14587493}
 {"ts": "2026-12-21T14:22:22+04:00", "ev": "promote", "id": "Ld375348f", "by": "auto", "to": "shadow", "why": "not in 332033 indexed words; the correction is in 95 articles"}
+{"ts": "2026-12-21T15:21:17+04:00", "id": "La04d2be9", "actor": "corpus-review", "reader": "agy", "wrong": "აზერბაჯანმა", "right": "აზერბაიჯანმა", "kind": "nonword", "category": "lexical", "why": "გამოტოვებულია ასო „ი“, ქვეყნის სწორი სახელწოდებაა აზერბაიჯანი.", "quote": "აზერბაჯანმა ზანგეზურის დერეფნამდე მიმავალი გზატკეცილის მშენებლობა 97%-ით დაასრულა.", "corpus_key": "2026-12-21", "ev": "propose"}
+{"ts": "2026-12-21T15:21:17+04:00", "ev": "attest", "id": "La04d2be9", "by": "auto", "wrong_n": 0, "right_n": 182, "outlets": 9, "index_tokens": 14587493}
+{"ts": "2026-12-21T15:21:17+04:00", "ev": "promote", "id": "La04d2be9", "by": "auto", "to": "shadow", "why": "not in 332033 indexed words; the correction is in 182 articles"}
