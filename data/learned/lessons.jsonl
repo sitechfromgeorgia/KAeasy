@@ -993,3 +993,11 @@
 {"ts": "2026-12-22T05:25:25+04:00", "ev": "promote", "id": "L25abc38f", "by": "auto", "to": "shadow", "why": "not in 334025 indexed words; the correction is in 346 articles"}
 {"ts": "2026-12-22T05:25:25+04:00", "ev": "attest", "id": "Led122e76", "by": "auto", "wrong_n": 0, "right_n": 110, "outlets": 8, "index_tokens": 14717794}
 {"ts": "2026-12-22T05:25:25+04:00", "ev": "promote", "id": "Led122e76", "by": "auto", "to": "shadow", "why": "not in 334025 indexed words; the correction is in 110 articles"}
+{"ts": "2026-12-22T07:14:06+04:00", "id": "L8adb652d", "ev": "attest", "actor": "reverify", "wrong_n": 0, "right_n": 112, "outlets": 17, "index_tokens": 14717794, "at": "2026-12-22T07:14:06+04:00"}
+{"ts": "2026-12-22T07:14:06+04:00", "id": "Ld5e428c3", "ev": "attest", "actor": "reverify", "wrong_n": 0, "right_n": 2624, "outlets": 66, "index_tokens": 14717794, "at": "2026-12-22T07:14:06+04:00"}
+{"ts": "2026-12-22T07:14:06+04:00", "id": "L3d7f0b4e", "ev": "attest", "actor": "reverify", "wrong_n": 0, "right_n": 191, "outlets": 14, "index_tokens": 14717794, "at": "2026-12-22T07:14:06+04:00"}
+{"ts": "2026-12-22T07:14:06+04:00", "id": "La5c54383", "ev": "attest", "actor": "reverify", "wrong_n": 0, "right_n": 519, "outlets": 22, "index_tokens": 14717794, "at": "2026-12-22T07:14:06+04:00"}
+{"ts": "2026-12-22T07:14:06+04:00", "id": "L73e85069", "ev": "attest", "actor": "reverify", "wrong_n": 0, "right_n": 396, "outlets": 20, "index_tokens": 14717794, "at": "2026-12-22T07:14:06+04:00"}
+{"ts": "2026-12-22T07:14:06+04:00", "id": "L20ed49cf", "ev": "attest", "actor": "reverify", "wrong_n": 0, "right_n": 387, "outlets": 38, "index_tokens": 14717794, "at": "2026-12-22T07:14:06+04:00"}
+{"ts": "2026-12-22T07:14:06+04:00", "id": "L25abc38f", "ev": "attest", "actor": "reverify", "wrong_n": 0, "right_n": 346, "outlets": 14, "index_tokens": 14717794, "at": "2026-12-22T07:14:06+04:00"}
+{"ts": "2026-12-22T07:14:06+04:00", "id": "Led122e76", "ev": "attest", "actor": "reverify", "wrong_n": 0, "right_n": 110, "outlets": 8, "index_tokens": 14717794, "at": "2026-12-22T07:14:06+04:00"}
