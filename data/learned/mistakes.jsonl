@@ -1204,3 +1204,7 @@
 {"ts": 1797927301, "wrong": "პირველი საქმით", "right": "პირველ საქმეზე", "reason": "„პასუხისგებაში მიცემა“ საქმესთან „-ზე“ თანდებულს მოითხოვს და არა მოქმედებით ბრუნვას („-ით“). (gemini-4-neon-high)", "category": "postposition", "agent": "tt-shorts"}
 {"ts": 1797927301, "wrong": "მეორე საქმეში", "right": "მეორე საქმეზე", "reason": "„პასუხისგებაში მიცემა“ საქმესთან „-ზე“ თანდებულს მოითხოვს („საქმეზე“) და არა „-ში“-ს. (gemini-4-neon-high)", "category": "postposition", "agent": "tt-shorts"}
 {"ts": 1797927690, "wrong": "მართის", "right": "მართვის", "reason": "ასო „ვ“ აკლია (მყარი ნარჩენების მართვის კომპანია).", "category": "lexical", "agent": "corpus-review"}
+{"ts": 1797931342, "wrong": "შვილობილისოკარ", "right": "შვილობილი სოკარ", "reason": "ორი სიტყვა შერწყმულია გამოტოვების გარეშე", "category": "lexical", "agent": "corpus-review"}
+{"ts": 1797931342, "wrong": "პეტროლეუმისგარემოსდაცვით", "right": "პეტროლეუმის გარემოსდაცვით", "reason": "ორი სიტყვა შერწყმულია გამოტოვების გარეშე", "category": "lexical", "agent": "corpus-review"}
+{"ts": 1797931342, "wrong": "სამინისტოს", "right": "სამინისტროს", "reason": "გამოტოვებულია ასო „რ“", "category": "lexical", "agent": "corpus-review"}
+{"ts": 1797931342, "wrong": "რადო", "right": "რადიო", "reason": "გამოტოვებულია ასო „ი“", "category": "lexical", "agent": "corpus-review"}
