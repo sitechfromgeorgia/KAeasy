@@ -155,7 +155,7 @@ A comprehensive reference of 282 Latin names across AI companies and models, soc
 | Uber | consonant | Uber-მა | Uber-ს | Uber-ის | Uber-ით | Uber-ში | Uber-ები | უბერი |
 | Airbnb | i-sound | Airbnb-მ | Airbnb-ს | Airbnb-ს | Airbnb-ით | Airbnb-ში | Airbnb-ები | ეარბიენბი |
 | Tesla | a | Tesla-მ | Tesla-ს | Tesla-ს | Tesla-თი | Tesla-ში | Tesla-ები | ტესლა |
-| SpaceX | consonant | SpaceX-მა | SpaceX-ს | SpaceX-ის | SpaceX-ით | SpaceX-ში | SpaceX-ები | სპეის-იქსი |
+| SpaceX | consonant | SpaceX-მა | SpaceX-ს | SpaceX-ის | SpaceX-ით | SpaceX-ში | SpaceX-ები | სფეის იქსი |
 | Samsung | consonant | Samsung-მა | Samsung-ს | Samsung-ის | Samsung-ით | Samsung-ში | Samsung-ები | სამსუნგი |
 | Sony | i-sound | Sony-მ | Sony-ს | Sony-ს | Sony-ით | Sony-ში | Sony-ები | სონი |
 | PlayStation | consonant | PlayStation-მა | PlayStation-ს | PlayStation-ის | PlayStation-ით | PlayStation-ში | PlayStation-ები | პლეისტეიშენი |
