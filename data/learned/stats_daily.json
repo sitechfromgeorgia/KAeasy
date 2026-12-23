@@ -606,40 +606,40 @@
      "held": 0
     },
     "site_summary": {
-     "checked": 50,
+     "checked": 64,
      "errors": 0,
      "fixed": 1,
-     "held": 12
+     "held": 20
     },
     "site_topic": {
-     "checked": 18,
+     "checked": 30,
      "errors": 0,
      "fixed": 0,
      "held": 0
     },
     "telegram": {
-     "checked": 44,
+     "checked": 58,
      "errors": 0,
-     "fixed": 33,
+     "fixed": 47,
      "held": 0
     }
    },
    "review": {
     "hourly": {
      "accepted": 3,
-     "calls": 2,
-     "chars": 16353,
+     "calls": 3,
+     "chars": 17187,
      "confirmed": 0,
      "demoted": 0,
      "failed_runs": 0,
      "proposed": 3,
-     "records": 93,
+     "records": 99,
      "refused": 0,
      "retired": 0,
-     "runs": 2
+     "runs": 3
     }
    }
   }
  },
- "updated": "2026-12-24T01:22:04+04:00"
+ "updated": "2026-12-24T02:20:46+04:00"
 }
