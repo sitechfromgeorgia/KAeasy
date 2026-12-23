@@ -86,7 +86,7 @@ For the complete 7-case paradigm, postpositions, and 200+ name dictionary, see `
 | 34 | Uber | Uber-მა | Uber-ის | Uber-ს | უბერი |
 | 35 | Airbnb | Airbnb-მ | Airbnb-ს | Airbnb-ს | ეარბიენბი |
 | 36 | Tesla | Tesla-მ | Tesla-ს | Tesla-ს | ტესლა |
-| 37 | SpaceX | SpaceX-მა | SpaceX-ის | SpaceX-ს | სპეის-იქსი |
+| 37 | SpaceX | SpaceX-მა | SpaceX-ის | SpaceX-ს | სფეის იქსი |
 | 38 | Samsung | Samsung-მა | Samsung-ის | Samsung-ს | სამსუნგი |
 | 39 | Sony | Sony-მ | Sony-ს | Sony-ს | სონი |
 | 40 | PlayStation | PlayStation-მა | PlayStation-ის | PlayStation-ს | პლეისტეიშენი |

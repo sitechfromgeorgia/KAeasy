@@ -88,7 +88,7 @@ Each pair shows a written display form or Russian phonetic calque (wrong) and th
 - ❌ Anthropic-მა დაწერა ✅ ანთროპიკმა დაწერა
 - ❌ DeepSeek-ის მოდელი ✅ დიფსიკის მოდელი
 - ❌ Uber-ით მგზავრობა ✅ უბერით მგზავრობა
-- ❌ SpaceX-ის რაკეტა ✅ სპეისექსის რაკეტა
+- ❌ SpaceX-ის რაკეტა ✅ სფეის იქსის რაკეტა
 - ❌ Intel-ის პროცესორი ✅ ინტელის პროცესორი
 - ❌ Samsung-ის ტელეფონი ✅ სამსუნგის ტელეფონი
 - ❌ TikTok-ზე ნახვა ✅ ტიკტოკზე ნახვა
