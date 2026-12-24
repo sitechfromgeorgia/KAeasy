@@ -1432,3 +1432,12 @@
 {"ts": 1798136174, "wrong": "რუსთავის სასამართლომ დააკმაყოფილა ღარიბაშვილის საჩივარი", "right": "ღარიბაშვილის საჩივარი დაკმაყოფილდა", "reason": "სათაური 40 სიმბოლოს აჭარბებდა (46) და შეიცავდა კიკერის სიტყვას „სასამართლო“; წყაროს ფორმულირებაა „საჩივარი დაკმაყოფილდა“. (claude-haiku (fallback))", "category": "style", "agent": "tt-shorts"}
 {"ts": 1798143393, "wrong": "მოძრაობა შეიზღუდება", "right": "მოძრაობა ნაწილობრივ შეიზღუდება", "reason": "წყაროში შეზღუდვა ნაწილობრივია და ეს ფაქტი უნდა დარჩეს (claude-haiku (fallback))", "category": "other", "agent": "tt-shorts"}
 {"ts": 1798143393, "wrong": "დაერთების სამუშაოები მიმდინარეობს", "right": "დაერთების სამუშაოები ჩატარდება", "reason": "სამუშაოები 25 დეკემბერს შესასრულებელია, ამჟამად მიმდინარე არ არის (claude-haiku (fallback))", "category": "verb", "agent": "tt-shorts"}
+{"ts": 1798154609, "wrong": "დაადასტურამ", "right": "დაადასტურა", "reason": "ბეჭდვითი შეცდომა, ზედმეტია ბოლო ასო „მ“", "category": "lexical", "agent": "corpus-review"}
+{"ts": 1798154609, "wrong": "გამოძებას", "right": "გამოძიებას", "reason": "ბეჭდვითი შეცდომა, აკლია ასო „ი“", "category": "lexical", "agent": "corpus-review"}
+{"ts": 1798154609, "wrong": "ხუთულში", "right": "ხუთეულში", "reason": "ბეჭდვითი შეცდომა, აკლია ასო „ე“", "category": "lexical", "agent": "corpus-review"}
+{"ts": 1798154609, "wrong": "ყოფიოი", "right": "ყოფილი", "reason": "ბეჭდვითი შეცდომა, „ლ“-ს ნაცვლად წერია „ო“", "category": "lexical", "agent": "corpus-review"}
+{"ts": 1798154609, "wrong": "მიამჩნია", "right": "მიმაჩნია", "reason": "ბეჭდვითი შეცდომა, ასოები გადანაცვლებულია", "category": "lexical", "agent": "corpus-review"}
+{"ts": 1798154609, "wrong": "პროკურარურას", "right": "პროკურატურას", "reason": "ბეჭდვითი შეცდომა, „ტ“-ს ნაცვლად წერია „რ“", "category": "lexical", "agent": "corpus-review"}
+{"ts": 1798154609, "wrong": "მკაფო", "right": "მკაფიო", "reason": "ბეჭდვითი შეცდომა, აკლია ასო „ი“", "category": "lexical", "agent": "corpus-review"}
+{"ts": 1798154609, "wrong": "კორსპუსის", "right": "კორპუსის", "reason": "ბეჭდვითი შეცდომა — ჩამატებულია ზედმეტი ასო „ს“", "category": "lexical", "agent": "corpus-review"}
+{"ts": 1798154609, "wrong": "აქტვისტების", "right": "აქტივისტების", "reason": "ბეჭდვითი შეცდომა — გამოტოვებულია ასო „ი“", "category": "lexical", "agent": "corpus-review"}
