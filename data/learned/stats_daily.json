@@ -606,21 +606,21 @@
      "held": 0
     },
     "site_summary": {
-     "checked": 72,
+     "checked": 80,
      "errors": 0,
      "fixed": 1,
-     "held": 28
+     "held": 36
     },
     "site_topic": {
-     "checked": 42,
+     "checked": 54,
      "errors": 0,
      "fixed": 0,
      "held": 0
     },
     "telegram": {
-     "checked": 86,
+     "checked": 108,
      "errors": 0,
-     "fixed": 72,
+     "fixed": 94,
      "held": 0
     }
    },
@@ -636,10 +636,10 @@
      "records": 103,
      "refused": 0,
      "retired": 0,
-     "runs": 4
+     "runs": 5
     }
    }
   }
  },
- "updated": "2026-12-24T03:22:01+04:00"
+ "updated": "2026-12-24T04:21:59+04:00"
 }
