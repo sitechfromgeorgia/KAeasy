@@ -1492,3 +1492,4 @@
 {"ts": 1798212170, "wrong": "აქციზე", "right": "აქციაზე", "reason": "გამოტოვებულია ასო „ა“, ფორმა „აქციზე“ ქართულში არ არსებობს.", "category": "lexical", "agent": "corpus-review"}
 {"ts": 1798215681, "wrong": "მაღალჩნოსანი", "right": "მაღალჩინოსანი", "reason": "გამოტოვებულია ასო „ი“, სწორი ფორმაა მაღალჩინოსანი", "category": "lexical", "agent": "corpus-review"}
 {"ts": 1798215681, "wrong": "ერთსულოვანება", "right": "ერთსულოვნება", "reason": "ზედმეტია ასო „ა“, სწორი ფორმაა ერთსულოვნება", "category": "lexical", "agent": "corpus-review"}
+{"ts": 1798219251, "wrong": "სთიეთის", "right": "სთეითის", "reason": "ინგლისური „state“-ის არასწორი გადმოტანა (ასოების არევა), სწორია „სთეითის“.", "category": "lexical", "agent": "corpus-review"}
