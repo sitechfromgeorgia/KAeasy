@@ -1323,3 +1323,6 @@
 {"ts": "2026-12-25T15:21:10+04:00", "ev": "promote", "id": "Ld126fb0f", "by": "auto", "to": "shadow", "why": "not in 340688 indexed words; the correction is in 14061 articles"}
 {"ts": "2026-12-25T15:21:10+04:00", "ev": "attest", "id": "L5a2165ed", "by": "auto", "wrong_n": 0, "right_n": 103, "outlets": 10, "index_tokens": 15240414}
 {"ts": "2026-12-25T15:21:10+04:00", "ev": "promote", "id": "L5a2165ed", "by": "auto", "to": "shadow", "why": "not in 340688 indexed words; the correction is in 103 articles"}
+{"ts": "2026-12-25T16:22:31+04:00", "id": "L576194ed", "actor": "corpus-review", "reader": "agy", "wrong": "პუაზის", "right": "პაუზის", "kind": "nonword", "category": "lexical", "why": "ბეჭდვითი შეცდომა (ასოების გადაადგილება): სწორი ფორმაა „პაუზის“", "quote": "ბორჯომი-ბაკურიანის სარკინიგზო ხაზი კუკუშკა 25 დეკემბერს, ექვსწლიანი პუაზის შემდეგ, ამოქმედდა.", "corpus_key": "2026-12-25", "ev": "propose"}
+{"ts": "2026-12-25T16:22:31+04:00", "ev": "attest", "id": "L576194ed", "by": "auto", "wrong_n": 0, "right_n": 180, "outlets": 10, "index_tokens": 15240414}
+{"ts": "2026-12-25T16:22:31+04:00", "ev": "promote", "id": "L576194ed", "by": "auto", "to": "shadow", "why": "not in 340688 indexed words; the correction is in 180 articles"}
