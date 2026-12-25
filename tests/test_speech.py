@@ -88,6 +88,29 @@ class Tokens(unittest.TestCase):
                 json.dump({"TPM": {"say": "ტე-პე-ემ"}, "CVE-2026-97631": {"say": "სი ვი ი"}, "Zeabur": {"say": "ზიბური"}}, f)
             self.assertEqual(speech("TPM-ის და Zeabur-ის"), "ტი პი ემის და ზიბურის")
 
+    def test_a_name_is_not_learned_with_its_ending(self):
+        """Shorts, December 2026: a script's "say" held "Anthropic-ის": "ანტროპიკ", it was learned and overruled the
+        approved name in every later video. Wrong for NVIDIA-ს and OpenAI-ს too."""
+        bad = {"Anthropic-ის": "ანტროპიკ", "NVIDIA-ს": "ნივიდია"}
+        with tempfile.TemporaryDirectory() as d, mock.patch.dict(os.environ, {"SHORTS_DATA": d}):
+            self.assertEqual(learn({**bad, "Zeabur-ის": "ზიბურის", "M-თეორია": "ემ თეორია"}, "test"), ["M-თეორია"])
+            with open(os.path.join(d, "lexicon_learned.json"), "w", encoding="utf-8") as f:  # an older file
+                json.dump({k: {"say": v} for k, v in bad.items()}, f)
+            self.assertEqual(speech("Anthropic-ის Claude და NVIDIA-ს ჩიპი"), "ანთროპიკის კლოდი და ენვიდიას ჩიპი")
+            self.assertEqual(speech("NVIDIA-ს ჩიპი", bad), "ენვიდიას ჩიპი")
+            self.assertEqual(speech("Zeabur-ის", {"Zeabur-ის": "ზიბურის"}), "ზიბურის")  # nothing better is known
+
+    def test_emphatic_dative(self):  # "Google-სა და Apple-ს": one word, not "გუგლი სა და"
+        self.check({("Google-სა", ""): "გუგლსა", ("Meta-სა", ""): "მეტასა", ("AMD-სა", ""): "ეი ემ დისა",
+                    ("OpenAI-სა", ""): "ოუფენ ეი აისა", ("200-სა", ""): "ორასსა", ("8-სა", ""): "რვასა",
+                    ("36%-სა", ""): "ოცდათექვსმეტ პროცენტსა", ("$50-სა", ""): "ორმოცდაათ დოლარსა",
+                    ("44", "პროექტსა"): "ორმოცდაოთხ", ("5", "პიესა"): "ხუთი"})
+        self.assertEqual(speech("Hugging Face-სა და Opus 4.6-სა", {"Opus": "ოპუსი"}), "ჰაგინგ ფეისსა და ოპუსი ოთხი წერტილი ექვსსა")
+
+    def test_a_non_breaking_hyphen_is_a_hyphen(self):
+        self.assertEqual(speech("Google‑ის და Claude‑სა", {"Claude‑ის": "კლოდი"}), "გუგლის და კლოდსა")
+        self.assertEqual(speech("AI-ის და GPU‑ს", {"AI‑ის": "ეე-აი-ის"}), "ეი აის და ჯი პი იუს")  # letters are spelled by code
+
     def test_versions(self):
         self.assertEqual(speech("Claude Opus 4.7-ზე მუშაობს, firmware 23.0.1-ზე.", {"Opus": "ოპუსი", "firmware": "ფირმვეარი"}),
                          "კლოდი ოპუსი ოთხი წერტილი შვიდზე მუშაობს, ფირმვეარი ოცდასამი წერტილი ნული წერტილი ერთზე.")

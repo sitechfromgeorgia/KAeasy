@@ -134,7 +134,8 @@ def inflect(words, suffix):
     table = {"ის": ("ის", "ის"), "ს": ("ს", "ს"), "მა": ("მა", "მ"), "მ": ("მა", "მ"), "ით": ("ით", "ით"),
              "ად": ("ად", "დ"), "დ": ("ად", "დ"), "მდე": ("ამდე", "მდე"), "ამდე": ("ამდე", "მდე"),
              "დან": ("იდან", "დან"), "იდან": ("იდან", "დან"), "ზე": ("ზე", "ზე"), "ში": ("ში", "ში"),
-             "თან": ("თან", "სთან"), "ზეც": ("ზეც", "ზეც"), "ც": ("იც", "ც"), "იც": ("იც", "ც")}
+             "თან": ("თან", "სთან"), "ზეც": ("ზეც", "ზეც"), "ც": ("იც", "ც"), "იც": ("იც", "ც"),
+             "სა": ("სა", "სა")}  # 200-სა და 300-ს
     if suffix not in table:
         return words + suffix
     cons, vow = table[suffix]
@@ -146,7 +147,8 @@ def inflect(words, suffix):
 def attributive(words, next_word):
     """A numeral before a noun: dative/adverbial/postpositional nouns take the stem (ხუთ სერვერს)."""
     w = next_word.strip(".,;:!?„“\"()")
-    if re.search(r"(ზე|ში|თან|ად|(?<=[აეიოუ])დ|ამდე|მდე)$", w) or (w.endswith("ს") and not w.endswith("ის")):
+    dative = w.endswith("ს") and not w.endswith("ის") or re.search(r"[^აეიოუ]სა$", w)  # პროექტს, პროექტსა და
+    if dative or re.search(r"(ზე|ში|თან|ად|(?<=[აეიოუ])დ|ამდე|მდე)$", w):
         return stem(words)
     if w.endswith("მა"):
         return stem(words) + "მა"
@@ -211,12 +213,18 @@ ORD_CASE = "ის|ს|მა|ით|ად|მდე|ამდე|დან|ი
 TOKENS = re.compile(rf"(?<!\S)[„“\"(]*{GROUPED}\S*|\S+")
 LATIN = re.compile(r"[A-Za-z]")
 # What may follow a name's hyphen as a case ending; anything else is a compound ("AI-აგენტები").
-ENDING = re.compile(r"ებ(?:ი|ს|ის|მა|ით|ზე|ში|თან|ისთვის)?|ის(?:ა|თვის|გან)?|ს(?:თან|თვის)?|მა|მ|ით|ად|დ|ზე|ში|თან|"
+ENDING = re.compile(r"ებ(?:ი|ს|ის|მა|ით|ზე|ში|თან|ისთვის)?|ის(?:ა|თვის|გან)?|ს(?:ა|თან|თვის)?|მა|მ|ით|ად|დ|ზე|ში|თან|"
                     r"თვის|ზეც|შიც|იც|ც|ამდე|მდე|იდან|დან|კენ|ივით|ი|ელი|ელმა|ელს")
 
 
 def tokens(text):
     return TOKENS.findall(text)
+
+
+def base_name(word):
+    """"Anthropic-ის" → "Anthropic"; "" when the word is no name with a case ending (Claude, M-თეორია)."""
+    m = re.fullmatch(r"(.*[A-Za-z0-9.])[-‑]([ა-ჿ]+)", word)
+    return m[1] if m and ENDING.fullmatch(m[2]) else ""
 
 
 def learned_path():
@@ -246,8 +254,9 @@ def learn(say, slug):
     except (OSError, ValueError):
         known = {}
     import datetime as dt
+    # Letter acronyms stay spelled the same way everywhere; a name is kept without its ending (attach() adds it).
     new = [k for k, v in (say or {}).items() if k not in WORDS and k not in known and not is_acronym(k)
-           and not is_id(k) and isinstance(v, str) and v.strip()]  # letter acronyms stay spelled the same way everywhere
+           and not is_id(k) and not base_name(k) and isinstance(v, str) and v.strip()]
     for k in new:
         known[k] = {"say": say[k].strip(), "status": "auto", "first": dt.date.today().isoformat(), "slug": slug}
     if new:
@@ -257,8 +266,11 @@ def learn(say, slug):
 
 
 def names(say=None):
-    """Spoken forms for this narration, approved first: lexicon > the script's "say" > learned."""
-    return {**learned(), **{k: v for k, v in (say or {}).items() if isinstance(v, str) and v.strip()}, **WORDS}
+    """Spoken forms for this narration, approved first: lexicon > the script's "say" > learned. An entry for a name
+    with its case ending ("Anthropic-ის": "ანტროპიკ") counts only when nothing says the name itself."""
+    known = {**learned(), **{k: v for k, v in (say or {}).items() if isinstance(v, str) and v.strip()}, **WORDS}
+    known = {k.replace("‑", "-"): v for k, v in known.items()}
+    return {k: v for k, v in known.items() if not (base := base_name(k)) or base not in known and not is_acronym(base)}
 
 
 def is_id(word):
@@ -403,7 +415,7 @@ def speak_token(core, next_word="", prev_word="", known=None):
         n, suf = number(m["n"]), m["suf"]
         if not suf:
             return n + " პროცენტი"
-        if suf in ("ს", "ზე", "ში", "მდე", "ამდე", "თან"):
+        if suf in ("ს", "სა", "ზე", "ში", "მდე", "ამდე", "თან"):
             return stem(n) + " პროცენტ" + {"მდე": "ამდე", "ამდე": "ამდე"}.get(suf, suf)
         if suf in ("მა", "მ"):
             return stem(n) + "მა პროცენტმა"
@@ -477,12 +489,13 @@ def pairs(text, say=None):
     """[(display token, spoken text)] for every token of the narration (tokens()). say: the script's own
     spoken forms for names the lexicon doesn't know ({"ARTEX": "არტექსი"})."""
     toks, known = tokens(text), names(say)
-    multi = {**joined(toks), **multiword(toks, known)}
+    plain = [t.replace("‑", "-") for t in toks]  # a hyphen that forbids the line break is still a hyphen
+    multi = {**joined(plain), **multiword(plain, known)}
     out = []
     for i, tok in enumerate(toks):
-        m = TOKEN.match(tok)
-        nxt = toks[i + 1] if i + 1 < len(toks) else ""
-        prev = TOKEN.match(toks[i - 1])["core"] if i else ""
+        m = TOKEN.match(plain[i])
+        nxt = plain[i + 1] if i + 1 < len(toks) else ""
+        prev = TOKEN.match(plain[i - 1])["core"] if i else ""
         spoken = multi.get(i) or speak_token(m["core"], "" if m["post"] else nxt, prev, known)  # a comma ends the phrase
         out.append((tok, tok if spoken is None else m["pre"] + spoken + m["post"]))
     return out
