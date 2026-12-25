@@ -668,43 +668,43 @@
   "2026-12-25": {
    "gates": {
     "facebook": {
-     "checked": 289,
+     "checked": 309,
      "errors": 0,
-     "fixed": 38,
+     "fixed": 44,
      "held": 4
     },
     "facebook_video": {
-     "checked": 22,
+     "checked": 24,
      "errors": 0,
      "fixed": 0,
      "held": 0
     },
     "site_analysis": {
-     "checked": 44145,
+     "checked": 44693,
      "errors": 0,
      "fixed": 3,
      "held": 0
     },
     "site_summary": {
-     "checked": 995,
+     "checked": 1059,
      "errors": 0,
      "fixed": 0,
-     "held": 542
+     "held": 590
     },
     "site_topic": {
-     "checked": 258,
+     "checked": 270,
      "errors": 0,
      "fixed": 0,
      "held": 0
     },
     "telegram": {
-     "checked": 898,
+     "checked": 936,
      "errors": 0,
-     "fixed": 43,
+     "fixed": 45,
      "held": 4
     },
     "telegram_video": {
-     "checked": 9,
+     "checked": 10,
      "errors": 0,
      "fixed": 0,
      "held": 0
@@ -713,16 +713,16 @@
    "review": {
     "hourly": {
      "accepted": 21,
-     "calls": 22,
-     "chars": 293499,
+     "calls": 23,
+     "chars": 303554,
      "confirmed": 0,
      "demoted": 0,
      "failed_runs": 3,
      "proposed": 22,
-     "records": 1014,
+     "records": 1057,
      "refused": 1,
      "retired": 0,
-     "runs": 21
+     "runs": 22
     },
     "reverify": {
      "accepted": 0,
@@ -740,5 +740,5 @@
    }
   }
  },
- "updated": "2026-12-25T21:20:51+04:00"
+ "updated": "2026-12-25T22:21:00+04:00"
 }
