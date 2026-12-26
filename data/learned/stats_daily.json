@@ -760,25 +760,25 @@
      "held": 7
     },
     "site_analysis": {
-     "checked": 12768,
+     "checked": 12919,
      "errors": 0,
      "fixed": 0,
      "held": 0
     },
     "site_summary": {
-     "checked": 314,
+     "checked": 340,
      "errors": 0,
      "fixed": 0,
-     "held": 271
+     "held": 295
     },
     "site_topic": {
-     "checked": 102,
+     "checked": 114,
      "errors": 0,
      "fixed": 0,
      "held": 0
     },
     "telegram": {
-     "checked": 224,
+     "checked": 250,
      "errors": 0,
      "fixed": 3,
      "held": 0
@@ -793,16 +793,16 @@
    "review": {
     "hourly": {
      "accepted": 0,
-     "calls": 8,
-     "chars": 20544,
+     "calls": 9,
+     "chars": 27301,
      "confirmed": 0,
      "demoted": 0,
      "failed_runs": 0,
      "proposed": 0,
-     "records": 103,
+     "records": 111,
      "refused": 0,
      "retired": 0,
-     "runs": 8
+     "runs": 9
     },
     "reverify": {
      "accepted": 0,
@@ -820,5 +820,5 @@
    }
   }
  },
- "updated": "2026-12-26T08:21:03+04:00"
+ "updated": "2026-12-26T09:22:21+04:00"
 }
