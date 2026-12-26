@@ -417,7 +417,7 @@ def test_tick_rejects_a_form_the_newsroom_writes(tmp_path):
     idx.write_text("დერეფანი\t21\t21\nდერეფანა\t0\t0\n", encoding="utf-8")
     out = lessons.tick(attest_path=str(idx))
     assert out["verification"]["attested"], "a form in 21 articles must be rejected, not enforced"
-    lesson = [l for l in lessons.fold().values() if l.wrong == "დერეფანი"][0]
+    lesson = next(l for l in lessons.fold().values() if l.wrong == "დერეფანი")
     assert lesson.state == "rejected"
 
 
@@ -428,7 +428,7 @@ def test_tick_promotes_a_coinage_to_shadow(tmp_path):
     idx.write_text("მოქცევარი\t0\t0\nმამაკაცი\t28\t28\n", encoding="utf-8")
     out = lessons.tick(attest_path=str(idx))
     assert out["verification"]["coinage"]
-    lesson = [l for l in lessons.fold().values() if l.wrong == "მოქცევარი"][0]
+    lesson = next(l for l in lessons.fold().values() if l.wrong == "მოქცევარი")
     assert lesson.state == "shadow", "a coinage whose correction is attested goes to shadow"
 
 
