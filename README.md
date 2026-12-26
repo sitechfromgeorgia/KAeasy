@@ -66,6 +66,7 @@ git -C /path/to/kaeasy pull --ff-only     # e.g. from a daily cron
 
 The linter reads the live table in its data directory when that host learns on its own, and otherwise the snapshot in
 `data/learned/learned_forms.json`, so a fresh clone enforces the same learned rules as the host that taught them.
+The writer card and `ka_mistakes` read `data/learned/mistakes.jsonl` as well, next to the corrections of their own host.
 
 ## Writer card (for any model that writes Georgian)
 

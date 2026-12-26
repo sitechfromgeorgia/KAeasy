@@ -8,6 +8,10 @@ fleet (for example /root/.hermes/shared-knowledge/kaeasy). Without the variable 
 directory when the plugin is installed as <hermes>/shared-plugins/kaeasy and <hermes>/shared-knowledge/kaeasy
 exists (the gateway does not pass a profile's .env to plugin code), then the Hermes per-plugin data dir, then
 ./data next to this file (tests, local use).
+
+What another host learned is read too: the repo carries that host's memory in data/learned/ (scripts/learned_sync.py),
+so a host that only pulls the repo shows its writers those lessons next to its own. Reading only; learn() always
+writes to the local file.
 """
 from __future__ import annotations
 
@@ -67,24 +71,48 @@ def learn(wrong: str, right: str, reason: str = "", category: str = "other", age
     return row
 
 
-def _rows() -> list[dict]:
-    """Every remembered row, in file order, each stamped with its position as `_seq`.
+def _shipped(name: str) -> Path | None:
+    """A file of the snapshot in data/learned/, or None. The switch is the one the linter uses for its table."""
+    if os.environ.get("KAEASY_SHIPPED_LEARNED", "1") == "0":
+        return None
+    p = Path(__file__).resolve().parent / "data" / "learned" / name
+    return p if p.is_file() else None
 
-    `_seq` is what breaks a tie when two learns land in the same whole second, which is common: the file
-    is append-only, so a later line is a later correction.
-    """
-    p = _path()
-    if not p.exists():
+
+def _json_lines(p: Path | None) -> list[dict]:
+    if p is None or not p.exists():
         return []
-    rows = []
-    for seq, line in enumerate(p.read_text(encoding="utf-8").splitlines()):
+    out = []
+    for line in p.read_text(encoding="utf-8").splitlines():
         try:
             row = json.loads(line)
         except json.JSONDecodeError:
             continue
         if isinstance(row, dict):
-            row["_seq"] = seq
-            rows.append(row)
+            out.append(row)
+    return out
+
+
+def _key(row: dict) -> tuple:
+    return row.get("ts"), row.get("wrong"), row.get("right"), row.get("agent")
+
+
+def _rows(shipped: bool = False) -> list[dict]:
+    """Every remembered row, in file order, each stamped with its position as `_seq`.
+
+    `_seq` is what breaks a tie when two learns land in the same whole second, which is common: the file
+    is append-only, so a later line is a later correction.
+
+    With `shipped`, the snapshot's rows come first and the local ones after them. On the host that learns the
+    snapshot is a copy of the local file, so a row that is already there is not counted a second time.
+    """
+    local = _json_lines(_path())
+    rows = local
+    if shipped and (extra := _json_lines(_shipped("mistakes.jsonl"))):
+        have = {_key(r) for r in local}
+        rows = [r for r in extra if _key(r) not in have] + local
+    for seq, row in enumerate(rows):
+        row["_seq"] = seq
     return rows
 
 
@@ -99,22 +127,16 @@ def normalise(word: str) -> str:
 
 
 def tombstoned_words() -> set[str]:
-    """Normalised wrong words whose lesson is retired or rejected in $KAEASY_DATA_DIR/lessons.jsonl.
+    """Normalised wrong words whose lesson is retired or rejected in $KAEASY_DATA_DIR/lessons.jsonl or in the
+    snapshot (read first: the local log is the later word, and on the learning host it repeats the snapshot).
 
     A plain scan, so it also works when this file is loaded on its own (veasy loads it by path): a lesson is dead
     after a retire or reject event and alive again after a reopen. lessons.py only writes those events where the
     state machine allows them, so this agrees with lessons.fold() (a test keeps the two equal)."""
-    p = data_dir() / "lessons.jsonl"
-    if not p.exists():
-        return set()
     words: dict[str, str] = {}
     dead: dict[str, bool] = {}
-    for line in p.read_text(encoding="utf-8").splitlines():
-        try:
-            ev = json.loads(line)
-        except json.JSONDecodeError:
-            continue
-        if not isinstance(ev, dict) or not ev.get("id"):
+    for ev in _json_lines(_shipped("lessons.jsonl")) + _json_lines(data_dir() / "lessons.jsonl"):
+        if not ev.get("id"):
             continue
         lid, kind = ev["id"], ev.get("ev")
         if kind == "propose" and lid not in words and ev.get("wrong"):
@@ -153,7 +175,7 @@ def top(limit: int = 20, category: str | None = None, agents: tuple[str, ...] | 
     except Exception:  # a broken lessons log must not take the prompt memory down with it
         dead = set()
     groups: dict[tuple[str, str], dict] = {}
-    for r in _rows():
+    for r in _rows(shipped=True):
         if category and r.get("category") != category:
             continue
         who = str(r.get("agent") or "")
