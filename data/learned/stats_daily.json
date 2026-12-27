@@ -840,19 +840,19 @@
      "held": 4
     },
     "site_analysis": {
-     "checked": 362,
+     "checked": 8233,
      "errors": 0,
      "fixed": 0,
      "held": 0
     },
     "site_summary": {
-     "checked": 114,
+     "checked": 154,
      "errors": 0,
      "fixed": 0,
-     "held": 106
+     "held": 146
     },
     "site_topic": {
-     "checked": 54,
+     "checked": 78,
      "errors": 0,
      "fixed": 0,
      "held": 0
@@ -876,10 +876,10 @@
      "records": 317,
      "refused": 0,
      "retired": 0,
-     "runs": 59
+     "runs": 60
     }
    }
   }
  },
- "updated": "2026-12-27T04:21:57+04:00"
+ "updated": "2026-12-27T06:21:30+04:00"
 }
