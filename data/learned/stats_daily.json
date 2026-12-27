@@ -828,13 +828,13 @@
   "2026-12-27": {
    "gates": {
     "facebook": {
-     "checked": 87,
+     "checked": 103,
      "errors": 0,
-     "fixed": 8,
+     "fixed": 10,
      "held": 0
     },
     "facebook_video": {
-     "checked": 20,
+     "checked": 22,
      "errors": 0,
      "fixed": 0,
      "held": 0
@@ -851,32 +851,38 @@
      "fixed": 2,
      "held": 4
     },
+    "python3 -m unittest": {
+     "checked": 188,
+     "errors": 0,
+     "fixed": 0,
+     "held": 0
+    },
     "site_analysis": {
-     "checked": 83416,
+     "checked": 83614,
      "errors": 0,
      "fixed": 9,
      "held": 4
     },
     "site_summary": {
-     "checked": 579,
+     "checked": 653,
      "errors": 0,
      "fixed": 0,
-     "held": 446
+     "held": 471
     },
     "site_topic": {
-     "checked": 258,
+     "checked": 270,
      "errors": 0,
      "fixed": 0,
      "held": 0
     },
     "telegram": {
-     "checked": 87,
+     "checked": 103,
      "errors": 0,
-     "fixed": 8,
+     "fixed": 10,
      "held": 0
     },
     "telegram_video": {
-     "checked": 8,
+     "checked": 9,
      "errors": 0,
      "fixed": 0,
      "held": 0
@@ -886,7 +892,7 @@
     "hourly": {
      "accepted": 8,
      "calls": 75,
-     "chars": 849492,
+     "chars": 864357,
      "confirmed": 0,
      "demoted": 0,
      "failed_runs": 6,
@@ -894,7 +900,7 @@
      "records": 722,
      "refused": 0,
      "retired": 0,
-     "runs": 103
+     "runs": 104
     },
     "reverify": {
      "accepted": 0,
@@ -912,5 +918,5 @@
    }
   }
  },
- "updated": "2026-12-27T21:21:04+04:00"
+ "updated": "2026-12-27T22:20:36+04:00"
 }
