@@ -217,7 +217,7 @@ def run(repo: Path, src: Path, do_push: bool, allow_main: bool, dry: bool, branc
     if not dry:
         try:
             import fcntl
-            lock = open(src / ".learned_sync.lock", "w")
+            lock = open(src / ".learned_sync.lock", "w")  # noqa: SIM115 - held open until the process ends
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except OSError:
             say("another learned_sync run holds the lock; skipping")

@@ -237,9 +237,7 @@ def learned_tables() -> dict:
                 for w, r in (data.get(name) or {}).items():
                     if not isinstance(r, str) or w in WRONG_FORMS:
                         continue
-                    if re.fullmatch(r"[ა-ჰ]+", w):
-                        out[w] = r
-                    elif _LEARNED_PHRASE.fullmatch(w) and w in ids:
+                    if re.fullmatch(r"[ა-ჰ]+", w) or (_LEARNED_PHRASE.fullmatch(w) and w in ids):
                         out[w] = r
         except (OSError, ValueError, AttributeError):
             error, warn, ids = {}, {}, {}

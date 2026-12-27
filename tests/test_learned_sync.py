@@ -40,7 +40,7 @@ def world(tmp_path, monkeypatch):
 
 
 def test_first_run_commits_bumps_and_logs(world):
-    repo, src, remote = world
+    repo, src, _remote = world
     assert sync.run(repo, src, do_push=False, allow_main=False, dry=False) == 0
     assert (repo / "data/learned/lessons.jsonl").exists()
     assert not (repo / "data/learned/quarantine.jsonl").exists()  # held texts are never mirrored
@@ -95,7 +95,7 @@ def test_push_reaches_the_remote_and_reports_the_url(world, capsys):
 
 
 def test_main_is_not_pushed_without_the_flag(world, capsys):
-    repo, src, remote = world
+    repo, src, _remote = world
     sh(repo, "git", "branch", "-m", "main")
     assert sync.run(repo, src, do_push=True, allow_main=False, dry=False) == 1
     assert "--allow-main" in capsys.readouterr().out
