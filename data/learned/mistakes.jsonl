@@ -1697,3 +1697,4 @@
 {"ts": 1798474962, "wrong": "ახლობლებები", "right": "ახლობლები", "reason": "ზედმეტი მრავლობითის სუფიქსი; სწორი ფორმაა „ახლობლები“", "category": "lexical", "agent": "corpus-review"}
 {"ts": 1798474962, "wrong": "მაშტაბით", "right": "მასშტაბით", "reason": "გამოტოვებულია ასო „ს“; სწორი ფორმაა „მასშტაბით“", "category": "lexical", "agent": "corpus-review"}
 {"ts": 1798474962, "wrong": "გადაირცხა", "right": "გადაირიცხა", "reason": "გამოტოვებულია ასო „ი“; სწორი ფორმაა „გადაირიცხა“", "category": "lexical", "agent": "corpus-review"}
+{"ts": 1798481828, "wrong": "ისაუბრეს რაკეტის ინციდენტზე", "right": "ისაუბრეს", "reason": "სათაური აჭარბებდა 40 სიმბოლოს ლიმიტს, ამიტომ შემოკლდა. (gemini-4-neon-medium)", "category": "style", "agent": "tt-shorts"}
