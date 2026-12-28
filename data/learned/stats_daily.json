@@ -1012,13 +1012,13 @@
      "held": 0
     },
     "site_summary": {
-     "checked": 21,
+     "checked": 44,
      "errors": 0,
      "fixed": 0,
-     "held": 8
+     "held": 24
     },
     "site_topic": {
-     "checked": 6,
+     "checked": 18,
      "errors": 0,
      "fixed": 0,
      "held": 0
@@ -1038,20 +1038,20 @@
    },
    "review": {
     "hourly": {
-     "accepted": 0,
-     "calls": 0,
-     "chars": 18153,
+     "accepted": 1,
+     "calls": 1,
+     "chars": 37335,
      "confirmed": 0,
      "demoted": 0,
      "failed_runs": 0,
-     "proposed": 0,
-     "records": 0,
+     "proposed": 1,
+     "records": 109,
      "refused": 0,
      "retired": 0,
-     "runs": 1
+     "runs": 2
     }
    }
   }
  },
- "updated": "2026-12-29T00:20:31+04:00"
+ "updated": "2026-12-29T01:22:40+04:00"
 }
