@@ -1683,3 +1683,5 @@
 {"ts": 1798460498, "wrong": "საქმინობიდან", "right": "საქმიანობიდან", "reason": "ორთოგრაფიული შეცდომა (გამოტოვებულია ასო „ა“).", "category": "lexical", "agent": "corpus-review"}
 {"ts": 1798460498, "wrong": "ჩაინიკების", "right": "ჩაიდნების", "reason": "ბარბარიზმი, სწორი ქართული ფორმაა „ჩაიდნების“.", "category": "lexical", "agent": "corpus-review"}
 {"ts": 1798460498, "wrong": "ავარცელებს", "right": "ავრცელებს", "reason": "ორთოგრაფიული შეცდომა (ზედმეტია ასო „ა“).", "category": "lexical", "agent": "corpus-review"}
+{"ts": 1798464090, "wrong": "ტირამპმა", "right": "ტრამპმა", "reason": "ორთოგრაფიული შეცდომა გვარში (ზედმეტი „ი“)", "category": "lexical", "agent": "corpus-review"}
+{"ts": 1798464090, "wrong": "ღარიბაშილის", "right": "ღარიბაშვილის", "reason": "ორთოგრაფიული შეცდომა გვარში (გამოტოვებულია „ვ“)", "category": "lexical", "agent": "corpus-review"}
