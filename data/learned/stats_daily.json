@@ -1000,37 +1000,43 @@
   "2026-12-29": {
    "gates": {
     "facebook": {
-     "checked": 4,
+     "checked": 6,
      "errors": 0,
      "fixed": 0,
      "held": 0
     },
     "facebook_video": {
-     "checked": 2,
-     "errors": 0,
-     "fixed": 0,
-     "held": 0
-    },
-    "site_summary": {
-     "checked": 44,
-     "errors": 0,
-     "fixed": 0,
-     "held": 24
-    },
-    "site_topic": {
-     "checked": 18,
-     "errors": 0,
-     "fixed": 0,
-     "held": 0
-    },
-    "telegram": {
      "checked": 4,
      "errors": 0,
      "fixed": 0,
      "held": 0
     },
+    "site_analysis": {
+     "checked": 660,
+     "errors": 0,
+     "fixed": 0,
+     "held": 0
+    },
+    "site_summary": {
+     "checked": 65,
+     "errors": 0,
+     "fixed": 0,
+     "held": 40
+    },
+    "site_topic": {
+     "checked": 30,
+     "errors": 0,
+     "fixed": 0,
+     "held": 0
+    },
+    "telegram": {
+     "checked": 6,
+     "errors": 0,
+     "fixed": 0,
+     "held": 0
+    },
     "telegram_video": {
-     "checked": 1,
+     "checked": 2,
      "errors": 0,
      "fixed": 0,
      "held": 0
@@ -1040,7 +1046,7 @@
     "hourly": {
      "accepted": 1,
      "calls": 1,
-     "chars": 37335,
+     "chars": 45771,
      "confirmed": 0,
      "demoted": 0,
      "failed_runs": 0,
@@ -1048,10 +1054,10 @@
      "records": 109,
      "refused": 0,
      "retired": 0,
-     "runs": 2
+     "runs": 3
     }
    }
   }
  },
- "updated": "2026-12-29T01:22:40+04:00"
+ "updated": "2026-12-29T02:21:13+04:00"
 }
