@@ -1,7 +1,7 @@
 # Changelog of learned data
 
 One line per automatic data release (`scripts/learned_sync.py`). Code changes are in git history.
-- 0.8.13 (2026-12-29 22:20 Tbilisi): data, mistakes.jsonl, stats_daily.json; 1485 lesson events, 6 enforced and 225 warning forms, 1779 mistakes
+- 0.8.13 (2026-12-29 23:20 Tbilisi): data, stats_daily.json; 1485 lesson events, 6 enforced and 225 warning forms, 1779 mistakes
 - 0.8.12 (2026-12-28 23:21 Tbilisi): data, stats_daily.json; 1446 lesson events, 6 enforced and 218 warning forms, 1700 mistakes
 - 0.8.11 (2026-12-27 23:21 Tbilisi): data, stats_daily.json; 1408 lesson events, 6 enforced and 209 warning forms, 1631 mistakes
 - 0.8.10 (2026-12-26 23:22 Tbilisi): data, learned_forms.json, stats_daily.json; 1389 lesson events, 6 enforced and 206 warning forms, 1569 mistakes
