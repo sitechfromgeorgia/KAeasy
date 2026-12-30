@@ -117,11 +117,35 @@ LATIN_ERGATIVE = {("consonant", "მ"): "მა", ("vowel", "მა"): "მ"}
 LATIN_OTHER = {("consonant", "თი"): "ით", ("vowel", "ის"): "ს", ("i-sound", "თი"): "ით", ("a", "ით"): "თი",
                ("o-u", "ით"): "თი", ("e", "ით"): "თი"}
 
+# Case of the subject (verb-classes.md). Two groups of verbs where a model most often picks the wrong one:
+#  * დაეხმარა, დაჰპირდა, მიესალმა... are intransitive: the aorist subject stays nominative (პოლიციელი დაეხმარა).
+#  * სძინავს, შია, სცივა take the one who feels it in the dative (კატას სძინავს).
+# Only a subject and a verb inside one simple clause are matched: up to a few words between them, none of which can
+# be a conjunction, a relative word or (second rule) a verb or a dative. Everything else is left alone.
+_CLAUSE_STOP = (r"(?!(?:და|ან|რომ|რათა|თუ|როცა|როდესაც|სანამ|მაგრამ|ხოლო|ვინც|ვისაც|რაც|რასაც|სადაც|საიდანაც|როგორც|"
+                r"რადგან|რომელ[ა-ჰ]*|თვლის|იცის)(?![ა-ჰ]))")
+NOMINATIVE_VERB = (r"(?:(?:და|დამ|დაგ|დაგვ)ეხმარ|(?:დაჰ|დამ|დაგ|დაგვ)პირდ|(?:მი|მომ|მოგ|მოგვ)ესალმ|(?:შე|შემ|შეგ|შეგვ)ხვდ|"
+                   r"(?:და|დამ|დაგ|დაგვ)ემორჩილ|(?:და|დამ|დაგ|დაგვ)ეთანხმ|შეეტაკ|შე(?:მო)?უერთდ|მიუახლოვდ)(?:ა|ნენ)")
+# -მ after a vowel also ends first names before a surname (ილჰამ ალიევს შეხვდა), so there only the word next to the
+# verb counts. A noun in -ა after a consonant + მ is a nominative (პლატფორმა, ფირმა), and so are a few words in -ამ.
+NOT_ERGATIVE = (r"(?![ა-ჰ]*(?:ფორმა|გმა|ზმა|დგომ|[აი]ტომ)(?![ა-ჰ]))"
+                r"(?!(?:ფირმა|ნორმა|ფერმა|კარმა|ხურმა|ირმა|თელმა|სელმა|ვილმა|ალმა|მაგრამ|სანამ|მანამ|ვიდრემ|ისლამ|ვიეტნამ)(?![ა-ჰ]))")
+ERGATIVE_SUBJECT = re.compile(
+    r"(?<![ა-ჰA-Za-z0-9-])" + NOT_ERGATIVE + r"(?:(მან|[ა-ჰ]{2,}[ბგდვზთკლმნპჟრსტფქღყშჩცძწჭხჯჰ]მა)(?:\s+" + _CLAUSE_STOP + r"[ა-ჰA-Za-z0-9-]+){0,3}"
+    r"|([ა-ჰ]{2,}[აეო]მ)(?:\s+(?:არ|ვერ|ასევე|კვლავ|ისევ))?)\s+(" + NOMINATIVE_VERB + r")(?![ა-ჰ-])")
+DATIVE_VERB = r"(?:სძინავ[სთ]|ეძინათ?|შიათ?|შიოდათ?|სცივათ?|სციოდათ?)"
+_LIVING = (r"კატა|ძაღლი|ლეკვი|კნუტი|დათვი|ბავშვი|ჩვილი|ახალშობილი|ბიჭი|გოგო|გოგონა|კაცი|ქალი|დედა|მამა|ბებია|ბაბუა|"
+           r"ადამიანი|ხალხი|პაციენტი|სტუმარი|მგზავრი|მწყემსი|მოსწავლე|სტუდენტი|ჯარისკაცი")
+NOMINATIVE_EXPERIENCER = re.compile(
+    r"(?<![ა-ჰA-Za-z0-9-])(?!(?:საათ|დღე|ღამე|კვირ|კვირე|თვე|წლ|წუთ)ები(?![ა-ჰ]))(" + _LIVING + r"|[ა-ჰ]{2,}ები)"
+    r"(?:\s+" + _CLAUSE_STOP + r"(?:[ა-ჰ]+(?:ის|ით)|[ა-ჰ]*[ბგდვზიკლმპჟრტუფქღყშჩცძწჭხჯჰ]|[ა-ჰ]*(?:ზე|თან))(?![ა-ჰ])){0,4}"
+    r"\s+(" + DATIVE_VERB + r")(?![ა-ჰ-])")
+
 # Mechanical, near-zero false positives. A publish gate should block on these only.
 STRICT = {"translit", "ending_hyphen", "quotes", "decimal", "ellipsis", "percent", "number_plural",
           "cyrillic", "space_punct", "double_space", "title_period", "dash", "latin_in_speech", "russian_letter",
           "postposition_dative", "latin_ergative", "numeral_compound", "legal_citation", "date_ordinal",
-          "wrong_name", "negation", "wrong_form", "learned_form"}
+          "wrong_name", "negation", "wrong_form", "learned_form", "verb_case"}
 
 COMPANIES_PATH =Path(__file__).resolve().parent / "data" / "glossary" / "georgia-companies.json"
 # `wrong` lists spellings that are never right (ტიბისი, ტელასი). `avoid` is advice for the writer and stays out of
@@ -479,6 +503,18 @@ def check_text(text: str, mode: str = "article", title: str | None = None,
             else:
                 fix_word = re.sub(r"ებს$", "ების", word)
             add("postposition_dative", "error", f"„{m.group(0)}“ → „{fix_word} {postp}“ (თანდებული მოითხოვს ნათესაობით ბრუნვას)", m)
+
+    if on("verb_case"):
+        for m in ERGATIVE_SUBJECT.finditer(body):
+            if any(in_tag[m.start():m.end()]):
+                continue
+            add("verb_case", "error", f"„{m.group(1) or m.group(2)} … {m.group(3)}“: „{m.group(3)}“ გარდაუვალი ზმნაა, "
+                "ქვემდებარე სახელობითშია (პოლიციელი დაეხმარა)", m)
+        for m in NOMINATIVE_EXPERIENCER.finditer(body):
+            if any(in_tag[m.start():m.end()]):
+                continue
+            add("verb_case", "error", f"„{m.group(1)} … {m.group(2)}“: „{m.group(2)}“ მიცემითს მოითხოვს "
+                "(კატას სძინავს)", m)
 
     if on("latin_ergative") or on("latin_case"):
         for m in LATIN_NAME_ENDING.finditer(body):

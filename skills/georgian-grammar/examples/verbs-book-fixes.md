@@ -36,3 +36,8 @@ Each line: wrong form, right form, short note. Rules are in `references/verb-for
 - ❌ დაუბია ✅ დაუბამს (perfect of an ამ-verb keeps the marker)
 - ❌ გამეკეთებია ✅ გამეკეთებინა (ებ-verb: -ინ in the second evidential)
 - ❌ გამეკეთებიოს ✅ გამეკეთებინოს (ებ-verb: -ინ in the third subjunctive)
+- ❌ პოლიციელმა დაკარგულ ბავშვს დაეხმარა. ✅ პოლიციელი დაკარგულ ბავშვს დაეხმარა. (intransitive aorist: the subject stays nominative)
+- ❌ მინისტრმა ხალხს ახალი სკოლები დაჰპირდა. ✅ მინისტრი ხალხს ახალ სკოლებს დაჰპირდა. (intransitive aorist: nominative subject, dative thing promised)
+- ❌ კატა მაგიდის ქვეშ სძინავს. ✅ კატას მაგიდის ქვეშ სძინავს. (სძინავს, შია, სცივა: the one who feels it is in the dative)
+- ❌ ფერმერი ბაზარში ბოსტნეულს მიაქვს. ✅ ფერმერს ბაზარში ბოსტნეული მიაქვს. (აქვს, ჰყავს and their preverbed forms: dative owner, nominative thing)
+- ❌ დაჰპირე, რომ მოხვალ. ✅ დაჰპირდი, რომ მოხვალ. (imperative of ჰპირდება)

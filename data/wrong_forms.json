@@ -1,6 +1,10 @@
 {
   "_about": "Exact wrong spellings, as whole words or fixed phrases. `error` joins the strict gate, so a form goes there only if it is never correct in modern Georgian. `warn` holds forms that are old, literary, a matter of register, or common in print though the books call them wrong. Text inside „…“ is not checked. Sources: Peikrishvili 2010, Kvachadze 1988, Chikobava 1946; numerals and ჩვენგანი decided by Louie 2026-11-07.",
   "error": {
+    "ყოველ დღე": "ყოველდღე",
+    "ყოველ ღამე": "ყოველღამე",
+    "მხოლოობითი": "მხოლობითი",
+    "დაჰპირე": "დაჰპირდი",
     "1-ელი": "1-ლი",
     "1-ელ": "1-ლ",
     "1-ელმა": "1-ლმა",
@@ -97,6 +101,7 @@
     "აზვერავდნენ": "ზვერავდნენ"
   },
   "warn": {
+    "თხოვე": "სთხოვე",
     "ჩემსკენ": "ჩემკენ",
     "შენსკენ": "შენკენ",
     "ჩვენსკენ": "ჩვენკენ",
