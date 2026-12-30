@@ -176,3 +176,11 @@ Because Class 3 verbs look intransitive, translation models erroneously leave th
 ### Active and passive pairs
 - Active to passive: the active direct object becomes the passive subject, the active subject is lost, and the indirect object carries over unchanged. Passive to active: the passive subject becomes the direct object, a new subject appears, and the indirect object again carries over unchanged. In Georgian an active always has one person more than its passive. Example: უზრდის ის მას მას → ეზრდება ის მას; ეწერება ის მას → უწერს ის მას მას. (Peikrishvili §118)
 - In some cases the partner of an active is a medial verb rather than a passive: ადუღებს ის მას → დუღს ის. Two verbs are not a conversion pair if the same thing is the subject of both, even when their person counts differ. (Peikrishvili §118)
+
+### Pitfall: verbs a model most often gives the wrong subject case
+
+Seen again and again in a review of about 6000 machine-written example sentences:
+
+- Nominative subject in the aorist, never -მა/-მ: დაეხმარა, დაჰპირდა, მიესალმა, შეხვდა, დაემორჩილა, დაეთანხმა, შეუერთდა, მიუახლოვდა, შეეტაკა. ✅ `ექიმი პაციენტს დაეხმარა`. The strict check `verb_case` flags the simple cases.
+- Dative experiencer: სძინავს, შია, სცივა. ✅ `ბავშვს სძინავს`, `ბავშვებს სძინავთ`. Also under `verb_case`.
+- Dative owner, nominative thing: მოაქვს, მიაქვს, გააქვს, მოჰყავს, გადაჰყავს. ✅ `ფერმერებს ბრინჯი მოჰყავთ`, not `ფერმერები ბრინჯს მოჰყავთ`. Not checked by the linter: both nouns can be right in another sentence.
