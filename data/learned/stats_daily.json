@@ -1178,7 +1178,7 @@
      "held": 0
     },
     "site_topic": {
-     "checked": 78,
+     "checked": 90,
      "errors": 0,
      "fixed": 0,
      "held": 0
@@ -1208,10 +1208,23 @@
      "records": 209,
      "refused": 0,
      "retired": 0,
-     "runs": 6
+     "runs": 7
+    },
+    "reverify": {
+     "accepted": 0,
+     "calls": 0,
+     "chars": 0,
+     "confirmed": 1,
+     "demoted": 0,
+     "failed_runs": 0,
+     "proposed": 0,
+     "records": 81,
+     "refused": 0,
+     "retired": 0,
+     "runs": 1
     }
    }
   }
  },
- "updated": "2026-12-31T06:20:40+04:00"
+ "updated": "2026-12-31T07:20:56+04:00"
 }
