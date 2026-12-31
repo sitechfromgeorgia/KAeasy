@@ -1234,7 +1234,7 @@
      "held": 0
     },
     "facebook_video": {
-     "checked": 2,
+     "checked": 4,
      "errors": 0,
      "fixed": 0,
      "held": 0
@@ -1246,7 +1246,7 @@
      "held": 0
     },
     "site_topic": {
-     "checked": 18,
+     "checked": 30,
      "errors": 0,
      "fixed": 0,
      "held": 0
@@ -1258,7 +1258,7 @@
      "held": 0
     },
     "telegram_video": {
-     "checked": 1,
+     "checked": 2,
      "errors": 0,
      "fixed": 0,
      "held": 0
@@ -1267,19 +1267,19 @@
    "review": {
     "hourly": {
      "accepted": 0,
-     "calls": 0,
-     "chars": 23804,
+     "calls": 1,
+     "chars": 39491,
      "confirmed": 0,
      "demoted": 0,
      "failed_runs": 0,
      "proposed": 0,
-     "records": 0,
+     "records": 91,
      "refused": 0,
      "retired": 0,
-     "runs": 2
+     "runs": 3
     }
    }
   }
  },
- "updated": "2027-01-01T01:20:27+04:00"
+ "updated": "2027-01-01T02:20:52+04:00"
 }
